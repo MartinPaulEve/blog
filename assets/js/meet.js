@@ -1,29 +1,54 @@
 /* /meet — private Jitsi (8x8 JaaS) calls from a static page.
  *
  * Everything that matters arrives in the URL fragment, which browsers
- * never send to the server: `room` (the random room name) and `jwt`, a
- * token signed locally by ./meet.sh — a moderator token for the host, a
- * plain one for guests, since the tenant refuses unauthenticated joins.
- * Without a usable room nothing from 8x8 is loaded at all. With one, the
- * JaaS loader is injected and the call fills the frame; a moderator
- * additionally gets a bar showing the guest link to share.
+ * never send to the server. A host link carries `room` (the random room
+ * name) and `jwt`, a moderator token signed locally by ./meet.sh. A guest
+ * link is normally just a short code: ./meet.sh has already dropped the
+ * guest's token on this server as /meet/t/<code>.json, and the page swaps
+ * the code for it (the tenant refuses unauthenticated joins, so guests
+ * need a token too). A long guest link carrying `room` and `jwt` itself
+ * works as well. Without a usable invitation nothing from 8x8 is loaded
+ * at all. With one, the JaaS loader is injected and the call fills the
+ * frame; a moderator additionally gets a bar showing the guest link to
+ * share.
  */
 (function () {
     'use strict';
 
     var ROOM_RE = /^[a-z0-9_-]{6,64}$/;
+    /* Twelve characters of lowercase Crockford base32, as ./meet.sh mints. */
+    var CODE_RE = /^[0-9a-hjkmnp-tv-z]{12}$/;
+    var DROP_PATH = '/meet/t/';
     var JAAS_DOMAIN = '8x8.vc';
 
-    /* Pure: read {room, jwt, name} out of a fragment string. An invalid
-       room comes back as null so callers need only one check. */
+    function asCode(text) {
+        var code = (text || '').trim().toLowerCase();
+        return CODE_RE.test(code) ? code : null;
+    }
+
+    function decoded(text) {
+        try {
+            return decodeURIComponent(text);
+        } catch (e) {
+            return text;
+        }
+    }
+
+    /* Pure: read {room, jwt, guest, name, code} out of a fragment string.
+       An invalid room comes back as null so callers need only one check.
+       `code` is a short invitation code: the whole fragment on a guest
+       link, or the `code` parameter a host link uses to name the guest
+       link to share. */
     function parseInvite(hash) {
-        var params = new URLSearchParams((hash || '').replace(/^#/, ''));
+        var fragment = (hash || '').replace(/^#/, '');
+        var params = new URLSearchParams(fragment);
         var room = (params.get('room') || '').trim().toLowerCase();
         return {
             room: ROOM_RE.test(room) ? room : null,
             jwt: params.get('jwt') || null,
             guest: params.get('guest') || null,
-            name: (params.get('name') || '').trim() || null
+            name: (params.get('name') || '').trim() || null,
+            code: asCode(decoded(fragment)) || asCode(params.get('code'))
         };
     }
 
@@ -39,6 +64,53 @@
         } catch (e) {
             return false;
         }
+    }
+
+    /* Pure: where ./meet.sh dropped the guest token for a short code. */
+    function tokenUrl(code) {
+        return DROP_PATH + code + '.json';
+    }
+
+    /* Pure: read {room, jwt} out of a fetched drop, or null if it is not
+       one. Nothing unchecked goes on to the call service. */
+    function parseDrop(data) {
+        if (!data || typeof data !== 'object') { return null; }
+        if (typeof data.room !== 'string' || !ROOM_RE.test(data.room)) { return null; }
+        if (typeof data.jwt !== 'string' || !data.jwt) { return null; }
+        return { room: data.room, jwt: data.jwt };
+    }
+
+    /* Pure: the guest link for a short code. */
+    function shortLink(origin, pathname, code) {
+        return origin + pathname + '#' + code;
+    }
+
+    /* Turn a parsed invitation into one that can start a call. A link
+       that already names its room is returned as it is; a bare short code
+       is swapped for the room and token dropped on the server. Resolves
+       to null when the code leads nowhere (expired and pruned, mistyped,
+       server unreachable), never rejects. */
+    function resolveInvite(invite, fetchFn) {
+        if (invite.room || !invite.code) { return Promise.resolve(invite); }
+        return Promise.resolve()
+            .then(function () {
+                return fetchFn(tokenUrl(invite.code), { cache: 'no-store' });
+            })
+            .then(function (response) {
+                return response.ok ? response.json() : null;
+            })
+            .then(function (data) {
+                var drop = parseDrop(data);
+                if (!drop) { return null; }
+                return {
+                    room: drop.room,
+                    jwt: drop.jwt,
+                    guest: null,
+                    name: invite.name,
+                    code: invite.code
+                };
+            })
+            .catch(function () { return null; });
     }
 
     function guestLink(room, guestToken) {
@@ -153,15 +225,41 @@
                 'The video-call tenant is not set on this site yet.');
             return;
         }
-        if (!invite.room) {
+        if (!invite.room && !invite.code) {
             /* Leave the page's own "you need an invitation" text showing
                and, crucially, load nothing from 8x8. */
             return;
         }
-        if (invite.jwt && isModeratorToken(invite.jwt) && invite.guest) {
-            showInviteBar(guestLink(invite.room, invite.guest));
-        }
-        loadJaas(appId, function () { startCall(appId, invite); });
+        resolveInvite(invite, window.fetch && window.fetch.bind(window)).then(function (resolved) {
+            if (!resolved) {
+                /* Still nothing loaded from 8x8. */
+                setStatus('Invitation not valid',
+                    'This invitation link has expired or is not valid. Ask for a new one.');
+                return;
+            }
+            if (resolved.jwt && isModeratorToken(resolved.jwt)) {
+                if (resolved.code) {
+                    showInviteBar(shortLink(location.origin, location.pathname, resolved.code));
+                } else if (resolved.guest) {
+                    showInviteBar(guestLink(resolved.room, resolved.guest));
+                }
+            }
+            loadJaas(appId, function () { startCall(appId, resolved); });
+        });
+    }
+
+    /* Under a test runner there is no page: hand over the pure parts and
+       start nothing. */
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+            parseInvite: parseInvite,
+            isModeratorToken: isModeratorToken,
+            tokenUrl: tokenUrl,
+            parseDrop: parseDrop,
+            shortLink: shortLink,
+            resolveInvite: resolveInvite
+        };
+        return;
     }
 
     if (document.readyState === 'loading') {
