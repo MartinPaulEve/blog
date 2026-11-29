@@ -9,7 +9,15 @@
 # sidebar and the homepage), cross-posted to Bluesky and Mastodon
 # (each threading on its own limit when it runs long — Mastodon's
 # 1,000 characters means it often goes out whole), and shipped with the
-# quick deploy (jekyll build + rsync only — no Sequoia, no git work).
+# quick deploy (jekyll build + rsync only — no Sequoia).
+#
+# Git: the checkout is pulled (rebase, uncommitted work carried across)
+# before the composer opens, and the thought, its images and the
+# webmention ledger are committed and pushed afterwards — with or
+# without a remote build host — so thoughts sent through the mail
+# gateway in between never collide with this one. Other uncommitted
+# work stays out of that commit. resyndicate does the same for the
+# link(s) it records.
 #
 #   ./thought.sh                        # compose, post, quick-deploy
 #   ./thought.sh --image shot.png       # attach an image (repeatable)
@@ -35,7 +43,7 @@ case "${1:-}" in
         ;;
     resyndicate)
         shift
-        exec uv run --env-file .env --project thought_composer thought-resyndicate "$@"
+        exec uv run --env-file .env --project thought_composer thought-resyndicate --git-sync "$@"
         ;;
     import-bluesky)
         shift
@@ -50,6 +58,6 @@ case "${1:-}" in
         exit 0
         ;;
     *)
-        exec uv run --env-file .env --project thought_composer thought "$@"
+        exec uv run --env-file .env --project thought_composer thought --git-sync "$@"
         ;;
 esac

@@ -5,6 +5,7 @@
     thought --text "..."          # skip the TUI
     thought --dry-run --text "…"  # show how it would thread, touch nothing
     thought --no-post --no-deploy # keep it local
+    thought --git-sync            # pull first, commit and push the thought after
     thought-probe                 # check both services' credentials
     thought-resyndicate ID        # post a stored thought to the service(s) it never reached
 
@@ -21,6 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import bluesky as bluesky_module
+from . import gitsync
 from . import mastodon as mastodon_module
 from .linkcard import fetch_card
 from .store import (
@@ -193,16 +195,38 @@ def resyndicate_main(argv=None):
         "--service", action="append", choices=SERVICES,
         help="only this service (repeatable; default: whichever is missing)",
     )
+    parser.add_argument(
+        "--git-sync",
+        action="store_true",
+        help="git pull first, then commit and push the recorded link(s) "
+        "(what ./thought.sh resyndicate does)",
+    )
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
+    if args.git_sync and not gitsync.pull(args.root):
+        print(
+            "WARNING: git pull failed; carrying on from the local checkout.",
+            file=sys.stderr,
+        )
     try:
         gained = resyndicate(args.root, args.id, services=args.service)
     except KeyError as exc:
         print(f"ERROR: {exc.args[0]}", file=sys.stderr)
         return 1
-    if gained:
-        print(f"Recorded {', '.join(gained)} link(s) on thought {args.id}; "
-              "commit _data/thoughts.yml to keep them.")
+    if not gained:
+        return 0
+    recorded = f"Recorded {', '.join(gained)} link(s) on thought {args.id}"
+    if not args.git_sync:
+        print(f"{recorded}; commit _data/thoughts.yml to keep them.")
+        return 0
+    print(f"{recorded}.")
+    if not gitsync.publish(args.root, args.id):
+        print(
+            "WARNING: the link(s) could not be pushed to GitHub; run "
+            "git pull --rebase && git push.",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
@@ -225,12 +249,27 @@ def _parser():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-post", action="store_true")
     parser.add_argument("--no-deploy", action="store_true")
+    parser.add_argument(
+        "--git-sync",
+        action="store_true",
+        help="git pull before storing the thought, then commit and push it "
+        "(what ./thought.sh does; the mail gateway does its own git)",
+    )
     parser.add_argument("--root", type=Path, default=Path("."))
     return parser
 
 
 def main(argv=None):
     args = _parser().parse_args(argv)
+
+    git_sync = args.git_sync and not args.dry_run
+    if git_sync and not gitsync.pull(args.root):
+        # Before the composer opens, so the thought starts from GitHub's
+        # tip; a failure must not cost the thought itself.
+        print(
+            "WARNING: git pull failed; carrying on from the local checkout.",
+            file=sys.stderr,
+        )
 
     images = []
     for index, path in enumerate(args.image[:4]):
@@ -279,6 +318,7 @@ def main(argv=None):
     if not args.no_post:
         syndicate(args.root, entry, bluesky_segments, mastodon_segments, images)
 
+    status = 0
     if not args.no_deploy:
         # Through the container launcher, not the host toolchain: the
         # host need not carry the locked gem set at all.
@@ -293,8 +333,19 @@ def main(argv=None):
                 "to publish the page.",
                 file=sys.stderr,
             )
-            return 1
-    return 0
+            status = 1
+
+    # After the deploy (its webmention pass writes the sent ledger) and
+    # whether or not it worked: the thought is stored and syndicated, so
+    # it belongs on GitHub before the gateway next builds from there.
+    if git_sync and not gitsync.publish(args.root, entry["id"]):
+        print(
+            "WARNING: the thought could not be pushed to GitHub; run "
+            "git pull --rebase && git push.",
+            file=sys.stderr,
+        )
+        status = 1
+    return status
 
 
 def probe_main(argv=None):

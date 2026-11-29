@@ -15,10 +15,19 @@ The thought itself is stored untouched in `_data/thoughts.yml`, which
 feeds /thoughts/, the post sidebar widget, and the homepage block. After
 posting, the tool runs the quick deploy (`evedeploy --quick`: jekyll
 build + rsync, then a thoughts-only webmention pass — no Sequoia, no
-git, no deposits). A thought that links to a page sends that page a
-webmention from its /thoughts/<YYYY-MM>/#t<id> entry once it is live;
-the sent ledger (`_webmentions/sent.json`) is committed by the next
-full deploy.
+deposits). A thought that links to a page sends that page a
+webmention from its /thoughts/<YYYY-MM>/#t<id> entry once it is live.
+
+With `--git-sync` (which `./thought.sh` always passes) the checkout is
+pulled with `git pull --rebase --autostash` before the composer opens,
+and the thought, its images and the sent ledger
+(`_webmentions/sent.json`) are committed and pushed once the deploy has
+run — nothing else in the working tree goes into that commit. The mail
+gateway pushes thoughts from its own clone, so without this round trip
+both sides prepend to `_data/thoughts.yml` and the next pull conflicts
+(and the gateway's next build drops the local thought from the site).
+A failed pull or push is a warning, never a lost thought. The gateway
+calls the CLI without the flag and does its own git.
 
 Run via `./thought.sh` from the blog root:
 
