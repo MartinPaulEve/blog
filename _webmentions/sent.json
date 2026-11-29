@@ -17980,6 +17980,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-11/#t20261129083620": {
+   "content_hash": "527310118ecade6a494b378312268d2b42880db203d4b22ccacd295b6530e977",
+   "sent": {
+    "https://talyarkoni.org/blog/2018/10/02/no-its-not-the-incentives-its-you/": {
+     "at": "2026-11-29T08:37:38+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
