@@ -2,21 +2,28 @@
 
 JaaS lets a tenant open a room only with an RS256 JWT signed by its
 private key, and that key must never ship with a static site. So this
-tool runs locally: it signs a moderator token, puts it in the URL
-fragment of a host link (fragments never reach the server or its logs)
-and prints a token-free guest link whose secret is the random room name.
-The guest link carries a room-scoped non-moderator token of its own, so
-the tenant can refuse unauthenticated joins outright and nobody can open
-or enter a room without a link signed by the key.
+tool runs locally: it signs a moderator token and puts it in the URL
+fragment of a host link (fragments never reach the server or its logs).
+Guests get a room-scoped non-moderator token of their own, so the tenant
+can refuse unauthenticated joins outright and nobody can open or enter a
+room without a link signed by the key.
+
+A signed token makes for a link about a thousand characters long, which
+people mangle when pasting. So the guest token is dropped on the web
+server as a small static file under /meet/t/ and the guest link carries
+only a short random code, which the page swaps for the token. The
+moderator token is never uploaded. If the server cannot be reached, or
+with --long, the guest link carries the token itself as before.
 
 Run through ./meet.sh, which supplies the uv incantation:
 
-    ./meet.sh new [--room NAME] [--hours N] [--name "Name"] [--open]
-    ./meet.sh guest-link ROOM
+    ./meet.sh new [--room NAME] [--hours N] [--name "Name"] [--open] [--long]
+    ./meet.sh guest-link ROOM [--long]
 """
 
 import argparse
 import datetime
+import json
 import os
 import re
 import secrets
@@ -33,6 +40,15 @@ MEET_PATH = "/meet/"
 DEFAULT_HOURS = 8
 MAX_HOURS = 24
 ROOM_RE = re.compile(r"^[a-z0-9_-]{6,64}$")
+# Short guest links: the guest token is dropped on the web server as
+# DROP_DIR/<code>.json (served at /meet/t/<code>.json) and the link carries
+# only the code. Crockford base32 in lowercase: no i, l, o or u to misread.
+CODE_ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"
+CODE_LENGTH = 12
+CODE_RE = re.compile(f"^[{CODE_ALPHABET}]{{{CODE_LENGTH}}}$")
+DROP_HOST = "evegd@reclaim"
+DROP_DIR = "/home/evegd/blog/_site/meet/t"
+DROP_TIMEOUT = 20
 PLACEHOLDER_KEY_ID = "REPLACE_WITH_KEY_ID"
 PREMIUM_FEATURES = ("livestreaming", "recording", "transcription", "outbound-call")
 
@@ -44,6 +60,59 @@ class ConfigError(Exception):
 def random_room():
     """Return a fresh lowercase room name with enough entropy to be a secret."""
     return secrets.token_hex(10)
+
+
+def random_code():
+    """Return a fresh short code: the secret a short guest link carries."""
+    return "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LENGTH))
+
+
+def drop_script(code):
+    """Return the shell the server runs to take one token file on stdin.
+
+    The site lists directories that have no index, so the drop directory
+    gets an empty index.html: without it every live code would be on show.
+    Deploys never delete from the server, so stale drops are pruned here;
+    no token outlives MAX_HOURS, which makes anything older safe to remove.
+    The file is written under a temporary name and renamed into place so a
+    guest can never fetch half of it.
+    """
+    target = f"{DROP_DIR}/{code}.json"
+    partial = f"{DROP_DIR}/.{code}.tmp"
+    prune = (
+        f"find {DROP_DIR} -maxdepth 1 -type f \\( -name '*.json' -o -name '.*.tmp' \\)"
+        f" -mmin +{MAX_HOURS * 60} -delete"
+    )
+    return "; ".join([
+        "set -e",
+        "umask 022",
+        f"mkdir -p {DROP_DIR}",
+        f"[ -e {DROP_DIR}/index.html ] || : > {DROP_DIR}/index.html",
+        prune,
+        f"cat > {partial}",
+        f"mv {partial} {target}",
+    ])
+
+
+def upload_guest_token(code, room, guest_jwt, run=subprocess.run):
+    """Drop the guest token on the web server; report whether it landed.
+
+    Only ever handed a guest token: the moderator token stays on this
+    machine. Any failure (no connection, no ssh, a refusal, a hang) comes
+    back as False so the caller can fall back to the long link.
+    """
+    if not CODE_RE.match(code or ""):
+        raise ValueError(f"not a short code: {code!r}")
+    payload = json.dumps({"room": room, "jwt": guest_jwt})
+    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", DROP_HOST, drop_script(code)]
+    try:
+        result = run(
+            cmd, input=payload.encode("utf-8"), check=False, timeout=DROP_TIMEOUT,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+    except (subprocess.SubprocessError, OSError):
+        return False
+    return result.returncode == 0
 
 
 def validate_room(name):
@@ -109,19 +178,27 @@ def sign(claims, private_key_pem, app_id, key_id):
     )
 
 
-def build_links(site_url, room, host_jwt=None, guest_jwt=None):
+def build_links(site_url, room, host_jwt=None, guest_jwt=None, code=None):
     """Return the guest link and, when a host token is given, the host link.
 
     Tokens ride in the fragment, which browsers never send to the server.
+    Given a short code (the guest token is already on the server under
+    it), the guest link is just that code and the host link names the code
+    rather than repeating the guest token.
     """
-    base = site_url.rstrip("/") + MEET_PATH + "#room=" + room
+    page = site_url.rstrip("/") + MEET_PATH
+    base = page + "#room=" + room
     links = {"guest": base, "host": None}
-    if guest_jwt:
+    if code:
+        links["guest"] = page + "#" + code
+    elif guest_jwt:
         links["guest"] = base + "&jwt=" + guest_jwt
     if host_jwt:
         links["host"] = base + "&jwt=" + host_jwt
-        if guest_jwt:
-            # So the host's page can show the guest link to share.
+        # So the host's page can show the guest link to share.
+        if code:
+            links["host"] += "&code=" + code
+        elif guest_jwt:
             links["host"] += "&guest=" + guest_jwt
     return links
 
@@ -210,11 +287,15 @@ def build_parser():
                      help=f"host token lifetime in hours (default {DEFAULT_HOURS}, max {MAX_HOURS})")
     new.add_argument("--name", help="display name for the host (default from _data/meet.yml)")
     new.add_argument("--open", action="store_true", help="open the host link in the browser")
+    new.add_argument("--long", action="store_true",
+                     help="print the long guest link; upload nothing to the server")
 
     guest = sub.add_parser("guest-link", help="mint a fresh guest link for an existing room")
     guest.add_argument("room")
     guest.add_argument("--hours", type=float, default=DEFAULT_HOURS,
                        help=f"guest token lifetime in hours (default {DEFAULT_HOURS}, max {MAX_HOURS})")
+    guest.add_argument("--long", action="store_true",
+                       help="print the long guest link; upload nothing to the server")
     return parser
 
 
@@ -228,12 +309,32 @@ def mint(cfg, room, hours, moderator, host_name=None):
     return sign(claims, cfg["private_key_pem"], cfg["app_id"], cfg["key_id"]), claims
 
 
-def cmd_new(args, env, out):
+def drop(room, guest_token, upload, skip):
+    """Return the short code the guest token now sits under, or None.
+
+    None means the caller prints the long link: either that was asked for
+    (--long) or the upload failed, which must never stop a call starting.
+    """
+    if skip:
+        return None
+    code = random_code()
+    if upload(code, room, guest_token):
+        return code
+    print(
+        f"warning: could not reach {DROP_HOST} to store the guest token; "
+        "printing the long guest link instead",
+        file=sys.stderr,
+    )
+    return None
+
+
+def cmd_new(args, env, out, upload):
     cfg = load_config(DATA_FILE, env)
     room = validate_room(args.room) if args.room else random_room()
     host_token, claims = mint(cfg, room, args.hours, moderator=True, host_name=args.name)
     guest_token, _ = mint(cfg, room, args.hours, moderator=False)
-    links = build_links(SITE_URL, room, host_jwt=host_token, guest_jwt=guest_token)
+    code = drop(room, guest_token, upload, skip=args.long)
+    links = build_links(SITE_URL, room, host_jwt=host_token, guest_jwt=guest_token, code=code)
     expires = datetime.datetime.fromtimestamp(claims["exp"], datetime.UTC)
 
     print(f"Room: {room}", file=out)
@@ -256,12 +357,13 @@ def cmd_new(args, env, out):
     return 0
 
 
-def cmd_guest_link(args, env, out):
+def cmd_guest_link(args, env, out, upload):
     cfg = load_config(DATA_FILE, env)
     room = validate_room(args.room)
     guest_token, claims = mint(cfg, room, args.hours, moderator=False)
     expires = datetime.datetime.fromtimestamp(claims["exp"], datetime.UTC)
-    links = build_links(SITE_URL, room, guest_jwt=guest_token)
+    code = drop(room, guest_token, upload, skip=args.long)
+    links = build_links(SITE_URL, room, guest_jwt=guest_token, code=code)
     print(f"Guest link for {room}, valid until {expires:%Y-%m-%d %H:%M} UTC:", file=out)
     print(f"  {links['guest']}", file=out)
     if copy_to_clipboard(links["guest"]):
@@ -269,14 +371,15 @@ def cmd_guest_link(args, env, out):
     return 0
 
 
-def main(argv=None, env=None, out=None):
+def main(argv=None, env=None, out=None, upload=None):
     env = os.environ if env is None else env
     out = sys.stdout if out is None else out
+    upload = upload_guest_token if upload is None else upload
     args = build_parser().parse_args(argv)
     try:
         if args.command == "new":
-            return cmd_new(args, env, out)
-        return cmd_guest_link(args, env, out)
+            return cmd_new(args, env, out, upload)
+        return cmd_guest_link(args, env, out, upload)
     except (ConfigError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

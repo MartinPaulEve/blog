@@ -5,6 +5,7 @@
 
 import datetime
 import io
+import json
 import os
 import pathlib
 import re
@@ -24,6 +25,39 @@ APP_ID = "vpaas-magic-cookie-0123456789abcdef0123456789abcdef"
 KEY_ID = "abc123"
 NOW = datetime.datetime(2026, 11, 4, 12, 0, tzinfo=datetime.UTC)
 ROOM_RE = re.compile(r"^[a-z0-9_-]{6,64}$")
+# Twelve characters of lowercase Crockford base32: no i, l, o or u.
+CODE_RE = re.compile(r"^[0-9a-hjkmnp-tv-z]{12}$")
+CODE = "k7x2m9qd4tpw"
+
+
+class FakeSsh:
+    """Stands in for subprocess.run: records what would cross the wire."""
+
+    def __init__(self, returncode=0, raises=None):
+        self.returncode = returncode
+        self.raises = raises
+        self.payloads = []
+
+    def __call__(self, cmd, **kwargs):
+        payload = kwargs.get("input")
+        if isinstance(payload, bytes):
+            payload = payload.decode("utf-8")
+        self.payloads.append(payload)
+        if self.raises:
+            raise self.raises
+        return subprocess.CompletedProcess(cmd, self.returncode, b"", b"")
+
+
+class Uploader:
+    """Stands in for upload_guest_token: records each drop it is asked for."""
+
+    def __init__(self, succeeds=True):
+        self.succeeds = succeeds
+        self.drops = []
+
+    def __call__(self, code, room, guest_jwt):
+        self.drops.append({"code": code, "room": room, "jwt": guest_jwt})
+        return self.succeeds
 
 
 @pytest.fixture(scope="module")
@@ -52,6 +86,99 @@ class TestRandomRoom:
 
     def test_two_rooms_differ(self):
         assert meet.random_room() != meet.random_room()
+
+
+class TestRandomCode:
+    def test_is_twelve_characters_with_no_lookalikes(self):
+        assert CODE_RE.match(meet.random_code())
+
+    def test_two_codes_differ(self):
+        assert meet.random_code() != meet.random_code()
+
+
+class TestUploadGuestToken:
+    def test_reports_success_when_the_server_accepts_the_drop(self):
+        assert meet.upload_guest_token(CODE, "room-one", "GUEST", run=FakeSsh(0)) is True
+
+    def test_sends_the_room_and_guest_token_as_json(self):
+        ssh = FakeSsh(0)
+        meet.upload_guest_token(CODE, "room-one", "GUEST", run=ssh)
+        assert [json.loads(p) for p in ssh.payloads] == [{"room": "room-one", "jwt": "GUEST"}]
+
+    def test_reports_failure_when_the_server_refuses(self):
+        assert meet.upload_guest_token(CODE, "room-one", "GUEST", run=FakeSsh(1)) is False
+
+    def test_reports_failure_when_the_connection_hangs(self):
+        ssh = FakeSsh(raises=subprocess.TimeoutExpired(cmd="ssh", timeout=20))
+        assert meet.upload_guest_token(CODE, "room-one", "GUEST", run=ssh) is False
+
+    def test_reports_failure_when_ssh_cannot_be_run(self):
+        ssh = FakeSsh(raises=FileNotFoundError("ssh"))
+        assert meet.upload_guest_token(CODE, "room-one", "GUEST", run=ssh) is False
+
+    @pytest.mark.parametrize("bad", ["", "short", "K7X2M9QD4TPW", "k7x2m9qd4tp;", "../../etc/pwd", "k7x2m9qd4tpw; rm"])
+    def test_refuses_anything_that_is_not_a_code(self, bad):
+        ssh = FakeSsh(0)
+        with pytest.raises(ValueError):
+            meet.upload_guest_token(bad, "room-one", "GUEST", run=ssh)
+        assert ssh.payloads == []
+
+
+class TestDropOnServer:
+    """What the server ends up holding. The script meant for the far end
+    of the SSH call runs in a local shell against a throwaway directory."""
+
+    @pytest.fixture
+    def drop_dir(self, tmp_path, monkeypatch):
+        target = tmp_path / "site" / "meet" / "t"
+        monkeypatch.setattr(meet, "DROP_DIR", str(target))
+        return target
+
+    @staticmethod
+    def local_shell(cmd, **kwargs):
+        kwargs.pop("check", None)
+        return subprocess.run(["sh", "-c", cmd[-1]], check=False, **kwargs)
+
+    def drop(self, code=CODE):
+        return meet.upload_guest_token(code, "room-one", "GUEST", run=self.local_shell)
+
+    def age(self, path, hours):
+        then = datetime.datetime.now().timestamp() - hours * 3600
+        os.utime(path, (then, then))
+
+    def test_the_token_file_lands_under_its_code(self, drop_dir):
+        assert self.drop() is True
+        assert json.loads((drop_dir / f"{CODE}.json").read_text()) == {"room": "room-one", "jwt": "GUEST"}
+
+    def test_the_web_server_can_read_the_token_file(self, drop_dir):
+        self.drop()
+        assert (drop_dir / f"{CODE}.json").stat().st_mode & 0o044 == 0o044
+
+    def test_the_directory_cannot_be_listed(self, drop_dir):
+        self.drop()
+        assert (drop_dir / "index.html").read_text() == ""
+
+    def test_nothing_but_the_token_and_the_index_is_left_behind(self, drop_dir):
+        self.drop()
+        assert sorted(p.name for p in drop_dir.iterdir()) == sorted([f"{CODE}.json", "index.html"])
+
+    def test_expired_tokens_are_pruned(self, drop_dir):
+        self.drop("0000000000aa")
+        self.age(drop_dir / "0000000000aa.json", hours=25)
+        self.drop()
+        assert not (drop_dir / "0000000000aa.json").exists()
+
+    def test_tokens_that_may_still_be_live_are_kept(self, drop_dir):
+        self.drop("0000000000aa")
+        self.age(drop_dir / "0000000000aa.json", hours=23)
+        self.drop()
+        assert (drop_dir / "0000000000aa.json").exists()
+
+    def test_pruning_spares_the_index(self, drop_dir):
+        self.drop()
+        self.age(drop_dir / "index.html", hours=72)
+        self.drop("0000000000aa")
+        assert (drop_dir / "index.html").exists()
 
 
 class TestValidateRoom:
@@ -185,6 +312,20 @@ class TestBuildLinks:
         assert "//meet" not in links["guest"]
 
 
+class TestBuildShortLinks:
+    def test_guest_link_is_just_the_code(self):
+        links = meet.build_links("https://eve.gd", "room-one", host_jwt="HOST", guest_jwt="GUEST", code=CODE)
+        assert links["guest"] == f"https://eve.gd/meet/#{CODE}"
+
+    def test_host_link_carries_the_code_instead_of_the_guest_token(self):
+        links = meet.build_links("https://eve.gd", "room-one", host_jwt="HOST", guest_jwt="GUEST", code=CODE)
+        assert links["host"] == f"https://eve.gd/meet/#room=room-one&jwt=HOST&code={CODE}"
+
+    def test_guest_only_short_link_has_no_host_link(self):
+        links = meet.build_links("https://eve.gd", "room-one", guest_jwt="GUEST", code=CODE)
+        assert links == {"guest": f"https://eve.gd/meet/#{CODE}", "host": None}
+
+
 class TestLoadConfig:
     def write_data(self, tmp_path, **overrides):
         data = {"app_id": APP_ID, "key_id": KEY_ID, "host_name": "Martin"}
@@ -233,7 +374,9 @@ class TestLoadConfig:
             meet.load_config(data, {"JAAS_PRIVATE_KEY_FILE": str(key_file)})
 
 
-class TestCli:
+class CliHarness:
+    """Shared set-up for the CLI tests: a throwaway key, config and runner."""
+
     @pytest.fixture
     def env(self, tmp_path, keypair, monkeypatch):
         private_pem, public_pem = keypair
@@ -245,13 +388,23 @@ class TestCli:
         monkeypatch.setattr(meet, "copy_to_clipboard", lambda text: False)
         return {"JAAS_PRIVATE_KEY_FILE": str(key_file), "_public_pem": public_pem}
 
-    def run(self, argv, env):
+    def run(self, argv, env, upload=None):
+        """Run the CLI. Unless a test says otherwise the drop fails, so the
+        network is never touched and the long links are what comes out."""
         out = io.StringIO()
-        code = meet.main(argv, env={k: v for k, v in env.items() if not k.startswith("_")}, out=out)
+        upload = Uploader(succeeds=False) if upload is None else upload
+        code = meet.main(argv, env={k: v for k, v in env.items() if not k.startswith("_")},
+                         out=out, upload=upload)
         return code, out.getvalue()
+
+    def decode(self, token, env):
+        return pyjwt.decode(token, env["_public_pem"], algorithms=["RS256"], audience="jitsi")
 
     def tokens(self, text, room):
         return re.findall(r"https://eve\.gd/meet/#room=" + room + r"&jwt=([^&\s]+)", text)
+
+
+class TestCli(CliHarness):
 
     def test_new_prints_a_moderator_host_link_and_a_guest_link(self, env):
         code, text = self.run(["new", "--room", "family-call", "--hours", "2"], env)
@@ -288,6 +441,92 @@ class TestCli:
     def test_bad_room_name_fails_cleanly(self, env):
         code, _ = self.run(["new", "--room", "has space"], env)
         assert code != 0
+
+
+class TestCliShortLinks(CliHarness):
+    """The CLI once the guest token can be dropped on the server."""
+
+    def test_new_prints_a_short_guest_link(self, env):
+        upload = Uploader()
+        code, text = self.run(["new", "--room", "family-call"], env, upload)
+        assert code == 0
+        [drop] = upload.drops
+        assert CODE_RE.match(drop["code"])
+        assert f"  https://eve.gd/meet/#{drop['code']}\n" in text
+
+    def test_new_drops_a_guest_token_for_the_room(self, env):
+        upload = Uploader()
+        self.run(["new", "--room", "family-call"], env, upload)
+        [drop] = upload.drops
+        assert drop["room"] == "family-call"
+        decoded = self.decode(drop["jwt"], env)
+        assert decoded["room"] == "family-call"
+        assert decoded["context"]["user"]["moderator"] == "false"
+
+    def test_new_host_link_carries_the_code_not_the_guest_token(self, env):
+        upload = Uploader()
+        _, text = self.run(["new", "--room", "family-call"], env, upload)
+        [drop] = upload.drops
+        [host] = re.findall(r"https://eve\.gd/meet/#room=family-call&jwt=\S+", text)
+        assert host.endswith(f"&code={drop['code']}")
+        assert "&guest=" not in host
+        token = re.match(r".*&jwt=([^&]+)&code=", host).group(1)
+        assert self.decode(token, env)["context"]["user"]["moderator"] == "true"
+
+    def test_new_never_uploads_the_moderator_token(self, env):
+        upload = Uploader()
+        _, text = self.run(["new", "--room", "family-call"], env, upload)
+        [host_token] = re.findall(r"#room=family-call&jwt=([^&\s]+)", text)
+        assert all(host_token not in str(value) for drop in upload.drops for value in drop.values())
+
+    def test_new_copies_the_short_link(self, env, monkeypatch):
+        copied = []
+        monkeypatch.setattr(meet, "copy_to_clipboard", lambda text: copied.append(text) or True)
+        upload = Uploader()
+        self.run(["new", "--room", "family-call"], env, upload)
+        assert copied == [f"https://eve.gd/meet/#{upload.drops[0]['code']}"]
+
+    def test_new_falls_back_to_long_links_when_the_drop_fails(self, env, capsys):
+        code, text = self.run(["new", "--room", "family-call"], env, Uploader(succeeds=False))
+        assert code == 0
+        assert len(self.tokens(text, "family-call")) == 2
+        assert "&guest=" in text
+        assert "&code=" not in text
+        assert "long" in capsys.readouterr().err.lower()
+
+    def test_new_long_uploads_nothing(self, env):
+        upload = Uploader()
+        code, text = self.run(["new", "--room", "family-call", "--long"], env, upload)
+        assert code == 0
+        assert upload.drops == []
+        assert len(self.tokens(text, "family-call")) == 2
+
+    def test_each_mint_for_a_stable_room_gets_a_fresh_code(self, env):
+        upload = Uploader()
+        self.run(["new", "--room", "family-call"], env, upload)
+        self.run(["new", "--room", "family-call"], env, upload)
+        first, second = (drop["code"] for drop in upload.drops)
+        assert first != second
+
+    def test_guest_link_prints_a_short_link(self, env):
+        upload = Uploader()
+        code, text = self.run(["guest-link", "family-call"], env, upload)
+        assert code == 0
+        [drop] = upload.drops
+        assert f"  https://eve.gd/meet/#{drop['code']}\n" in text
+        assert self.decode(drop["jwt"], env)["context"]["user"]["moderator"] == "false"
+
+    def test_guest_link_falls_back_to_a_long_link_when_the_drop_fails(self, env):
+        code, text = self.run(["guest-link", "family-call"], env, Uploader(succeeds=False))
+        assert code == 0
+        [token] = self.tokens(text, "family-call")
+        assert self.decode(token, env)["room"] == "family-call"
+
+    def test_guest_link_long_uploads_nothing(self, env):
+        upload = Uploader()
+        _, text = self.run(["guest-link", "family-call", "--long"], env, upload)
+        assert upload.drops == []
+        assert len(self.tokens(text, "family-call")) == 1
 
 
 class TestCopyToClipboard:
