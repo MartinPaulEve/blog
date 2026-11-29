@@ -48,3 +48,6 @@ _smolpub/out/
 *.pem
 *.key
 *.pk
+
+# Design specs and implementation plans — working notes, kept local only
+docs/
