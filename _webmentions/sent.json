@@ -17998,6 +17998,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-11/#t20261130093215": {
+   "content_hash": "5eb9232346c5218565b4e42edc103ac77a46b0669266a3e339544c06becb2269",
+   "sent": {
+    "https://adamkotsko.substack.com/p/what-we-want-from-ai": {
+     "at": "2026-11-30T09:33:23+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
