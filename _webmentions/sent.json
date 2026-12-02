@@ -18007,6 +18007,16 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261202190924": {
+   "content_hash": "941782fcbd1c9739b17ff347d4693a2e0f43b2da847c4669ac7762956ffdf417",
+   "sent": {
+    "https://shkspr.mobi/blog/2026/12/invisible-blog-posts/": {
+     "at": "2026-12-02T19:10:45+00:00",
+     "endpoint": "https://shkspr.mobi/blog/wp-json/webmention/1.0/endpoint",
+     "status": 200
+    }
+   }
   }
  }
 }
