@@ -1,3 +1,11 @@
+- id: '20261203173403'
+  date: '2026-12-03T17:34:03.965916+00:00'
+  text: 'Trying to understand the post-quantum upgrades needed. An ssh-mldsa44-ed25519 key will combine the ML-DSA key with the classical (we-believe insecure) curve algorithm.
+
+
+    So what I don''t get is: if we believe that the classical component here could be weak or broken, is the whole key compromised?'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n3rspjcryb2a
+  mastodon: https://hcommons.social/@mpe/117723578588336273
 - id: '20261203102341'
   date: '2026-12-03T10:23:41.395726+00:00'
   text: Funny. I wrote about how Elliptic Curve cryptography works, in very basic terms, not that long ago. https://eve.gd/2026/08/19/how-can-you-securely-share-a-secret-number-with-someone-totally-in-public/
