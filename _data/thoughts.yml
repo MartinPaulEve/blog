@@ -1,3 +1,8 @@
+- id: '20261203095811'
+  date: '2026-12-03T09:58:11.317421+00:00'
+  text: Elliptic Curve cryptography is likely broken, including X25519/Curve25519/Ed25519 and P-256. Urgent shift to post-quantum algorithms. Hybrids such as X25519MLKEM768 acceptable as stopgap. https://words.filippo.io/nsa-advisory/
+  bluesky: https://bsky.app/profile/eve.gd/post/3n3qzajiadi2y
+  mastodon: https://hcommons.social/@mpe/117721786397202704
 - id: '20261202190924'
   date: '2026-12-02T19:09:24.573319+00:00'
   text: '"Academics often look at draft text or marginalia when researching a writer. Should your deleted sentences live on in commented-out text?" An invisible post... https://shkspr.mobi/blog/2026/12/invisible-blog-posts/'
