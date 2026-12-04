@@ -9,6 +9,7 @@ dependencies = [
     "flask>=3.0",
     "gunicorn>=22.0",
     "requests>=2.32",
+    "dnspython>=2.9.2",
 ]
 
 [dependency-groups]
