@@ -18026,6 +18026,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261204081413": {
+   "content_hash": "536743db6d4c53cd78d08606b56a773add34ef02938ab9bd58e9981934d48679",
+   "sent": {
+    "https://latestartrek.substack.com/p/telepathy": {
+     "at": "2026-12-04T08:15:20+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }

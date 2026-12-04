@@ -1,3 +1,14 @@
+- id: '20261204081413'
+  date: '2026-12-04T08:14:13.368361+00:00'
+  text: 'Adam Roberts on telepathy in Star Trek! https://latestartrek.substack.com/p/telepathy
+
+
+    Mentions Vulcans as telepathic early in piece, but then "telepathy in the Trekverse is not available to ordinary Federation members"?
+
+
+    Anyway, I write about the episode of Voyager with the criminalization of telepathy in my forthcoming book, out next year!'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n3tdvfivax2a
+  mastodon: https://hcommons.social/@mpe/117727039624048410
 - id: '20261203173403'
   date: '2026-12-03T17:34:03.965916+00:00'
   text: 'Trying to understand the post-quantum upgrades needed. An ssh-mldsa44-ed25519 key will combine the ML-DSA key with the classical (we-believe insecure) curve algorithm.
