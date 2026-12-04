@@ -18053,6 +18053,16 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261204103521": {
+   "content_hash": "2c345103db4911ac746a849014d59f8618885a362952457de564f8cc2dcd5bf8",
+   "sent": {
+    "https://blogs.openbookpublishers.com/united-we-prosper-500-books-at-open-book-publishers/": {
+     "at": "2026-12-04T10:36:25+00:00",
+     "endpoint": "https://blogs.openbookpublishers.com/webmentions/receive/",
+     "status": 202
+    }
+   }
   }
  }
 }
