@@ -18035,6 +18035,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261204082110": {
+   "content_hash": "1fc8fb5537293fc621d6a40aec8e4ef47aa0beba17aceed9298323f9326a2332",
+   "sent": {
+    "https://towerblock1.bandcamp.com/merch/sound-vision-for-funerals-and-bricklaying-ceremonies-signed-ltd-edition-box-set": {
+     "at": "2026-12-04T08:22:14+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
