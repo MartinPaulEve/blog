@@ -1,3 +1,11 @@
+- id: '20261206200208'
+  date: '2026-12-06T20:02:08.864081+00:00'
+  text: "The LRB just sent me a list of Christmas gifts that they sell. It's tote bags and lights etc. But I saw this and thought, \"Wow, that's a great gift!\" \n\nTurns out it's advertising the ceramics, not the cheese and wine."
+  images:
+  - src: /assets/thoughts/20261206200208-1.jpg
+    alt: a table set with wine and cheese and biscuits.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n3zmfa5icj2d
+  mastodon: https://hcommons.social/@mpe/117741148216581528
 - id: '20261206141323'
   date: '2026-12-06T14:13:23.406439+00:00'
   text: 'Please, Thunderbird, no. Do not try to be Proton with a "family of tools". Just build the awesome email client. That''s why I donate. https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/
