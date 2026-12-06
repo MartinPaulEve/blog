@@ -18090,6 +18090,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261206103036": {
+   "content_hash": "53c8e2ac30e37aa72fa9854320756cd9ec32d9eb9388064d5c585108b1c50aee",
+   "sent": {
+    "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/": {
+     "at": "2026-12-06T10:31:50+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
