@@ -18081,6 +18081,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261206101349": {
+   "content_hash": "be8db0994c84da13d68396953622a200b00630dc551bcec9c8bded883f8b5ca9",
+   "sent": {
+    "https://pluralistic.net/2026/12/05/thank-you-come-again/#operator-operator-speak-to-a-human-operator": {
+     "at": "2026-12-06T10:15:14+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
