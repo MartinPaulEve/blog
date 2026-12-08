@@ -18117,6 +18117,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261208110413": {
+   "content_hash": "0d12f482c1ab26f4f2351bafc18e08fd608d4e580a8d2444aa3d85dae2718dd6",
+   "sent": {
+    "https://www.theguardian.com/society/2026/dec/08/adults-sex-children-under-16s-rape-charge-consent": {
+     "at": "2026-12-08T11:05:34+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
