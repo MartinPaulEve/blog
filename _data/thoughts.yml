@@ -1,3 +1,11 @@
+- id: '20261211180740'
+  date: '2026-12-11T18:07:40.314174+00:00'
+  text: 'And... drumroll... Cover reveal for my next book: Repeat, Reset, Return: The Political Imagination of Star Trek: Voyager! Out next year from Lever Press. Print and digital open-access edition.'
+  images:
+  - src: /assets/thoughts/20261211180740-1.png
+    alt: 'A bright yellow book cover with radiating concentric circles and the title Repeat, Reset Return: The Political Imagination of Star Trek: Voyager then the author''s name is at the bottom - Martin Paul Eve - underneath a blacked-out spaceship that resembles Voyager.'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n4fycyshgk2o
+  mastodon: https://hcommons.social/@mpe/117769009351319977
 - id: '20261211115310'
   date: '2026-12-11T11:53:10.553723+00:00'
   text: Hundreds of papers report randomly generated numbers as data https://blacklight.science/posts/papers-report-rng-data/
