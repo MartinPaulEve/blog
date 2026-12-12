@@ -1,6 +1,23 @@
 {
- "last_wm_id": 2050164,
+ "last_wm_id": 2060051,
  "targets": {
+  "/2021/07/23/its-time-we-dropped-agamben/": {
+   "bookmarks": [],
+   "likes": [],
+   "mentions": [],
+   "replies": [],
+   "reposts": [
+    {
+     "author_name": "Stuart Elden",
+     "author_url": "https://bsky.app/profile/stuartelden.bsky.social",
+     "avatar": "/images/webmentions/3f82fec6ba0a1787.jpg",
+     "published": "2026-12-03T21:14:09+00:00",
+     "text": "Shared a post by \n  \n  bsky.brid.gy/web/did:plc:hn...\n\n  Have we forgiven Giorgio Agamben? Stuart Elden, interesting as ever: https://progressivegeographies.com/2026/11/29/have-we-forgiven-giorgio-agamben-some-notes-on-self-portrait-in-the-studio/\n\nI was furious about his pandemic writings: https://eve.gd/2021/07/23/its-time-we-dropped-agamben/",
+     "url": "https://bsky.app/profile/did:plc:hnpt7ns2lecdujegbi6qkqqm/post/3n3gy4x645x2u#reposted_by_did:plc:rzi7sr5olfllfimvqx3xb4sh",
+     "wm_id": 2060051
+    }
+   ]
+  },
   "/2026/06/23/making-blog-posts-harvestable-by-zotero-and-preserving-case-in-citation-fields/": {
    "bookmarks": [],
    "likes": [],
@@ -204,5 +221,5 @@
    ]
   }
  },
- "updated": "2026-11-29T19:02:07+00:00"
+ "updated": "2026-12-12T07:51:02+00:00"
 }
