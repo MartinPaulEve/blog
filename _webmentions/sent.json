@@ -18180,6 +18180,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261212132501": {
+   "content_hash": "e126d08414172987b6e4f4801f346ea8a15d5e7c90379ff41577519e81f05f10",
+   "sent": {
+    "https://www.nytimes.com/2026/12/10/us/owl-attacks-brookline-massachusetts.html?unlocked_article_code=1.XVE.LNqY.QuGIAQoVjMHx&smid=nytcore-android-share": {
+     "at": "2026-12-12T13:26:16+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
