@@ -18189,6 +18189,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261212175836": {
+   "content_hash": "bb41a0c0036efa43b8cdc02674d59cac874310d5bd06d21b61ad2d856124e5a5",
+   "sent": {
+    "https://saigonsam.com/my-week-as-a-tesco-employee-in-scotland/": {
+     "at": "2026-12-12T17:59:53+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
