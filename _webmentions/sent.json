@@ -18198,6 +18198,19 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261213090218": {
+   "content_hash": "d60fc79c4106a88e5a2ba06e6ba3de513496fd3affce917ae7da260d34a2b4fc",
+   "sent": {
+    "https://www.nature.com/articles/s41586-026-11383-w": {
+     "at": "2026-12-13T09:03:27+00:00",
+     "endpoint": null
+    },
+    "https://www.vice.com/en/article/what-did-dogs-look-like-before-humans-started-breeding-them-scientists-finally-know-the-answer/": {
+     "at": "2026-12-13T09:03:27+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
