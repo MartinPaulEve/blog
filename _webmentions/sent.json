@@ -18238,6 +18238,16 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261214102421": {
+   "content_hash": "86131430ad12596b80a042c5b7f9f7e9af5682b158998d8d64051abb35512835",
+   "sent": {
+    "https://buttondown.com/hillelwayne/archive/formal-methods-theater/": {
+     "at": "2026-12-14T10:25:39+00:00",
+     "endpoint": "https://buttondown.com/webmentions/register",
+     "status": 202
+    }
+   }
   }
  }
 }
