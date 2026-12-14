@@ -18248,6 +18248,15 @@
      "status": 202
     }
    }
+  },
+  "/thoughts/2026-12/#t20261214102830": {
+   "content_hash": "98def71513668254d07b7d4aa981f58d8cfc572b3e1305e15a931bd96b8124f9",
+   "sent": {
+    "https://www.upress.umn.edu/9781517918828/the-little-database/": {
+     "at": "2026-12-14T10:29:52+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
