@@ -1,3 +1,11 @@
+- id: '20261216112727'
+  date: '2026-12-16T11:27:27.405697+00:00'
+  text: The goose advances towards Christmas!
+  images:
+  - src: /assets/thoughts/20261216112727-1.jpg
+    alt: an advent calendar in the form of a wooden set of numbers, with a carved goose atop them that can be moved to the next day in Advent.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n4ruc4rnjb2s
+  mastodon: https://hcommons.social/@mpe/117795747537137517
 - id: '20261216110218'
   date: '2026-12-16T11:02:18.965993+00:00'
   text: 'Christmas tree, phase 2 - now properly decorated!
