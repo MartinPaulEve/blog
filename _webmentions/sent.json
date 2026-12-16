@@ -18257,6 +18257,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261216115233": {
+   "content_hash": "fcdce6a03737beb87536632f701ca096d4320e1b25a827e36d529534faa71d64",
+   "sent": {
+    "https://latestartrek.substack.com/p/on-vger": {
+     "at": "2026-12-16T11:53:34+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
