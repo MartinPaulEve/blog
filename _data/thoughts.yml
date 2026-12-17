@@ -1,3 +1,8 @@
+- id: '20261217110903'
+  date: '2026-12-17T11:09:03.861476+00:00'
+  text: Very sad to read the words "This is the final Playbook." Research Professional ending is a huge loss for the sector, but is probably totally apt for what is happening to the sector.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n4udpycq2u2h
+  mastodon: https://hcommons.social/@mpe/117801337057466112
 - id: '20261217073917'
   date: '2026-12-17T07:39:17.251866+00:00'
   text: There's a massive problem with the Anna's Archive announcement and the use of PGP there. There is a claim that the AA servers have been taken over. So a message is posted. But THIS message should have been signed with an existing key. They should not have released a new key in this message.
