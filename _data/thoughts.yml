@@ -1,3 +1,8 @@
+- id: '20261217073917'
+  date: '2026-12-17T07:39:17.251866+00:00'
+  text: There's a massive problem with the Anna's Archive announcement and the use of PGP there. There is a claim that the AA servers have been taken over. So a message is posted. But THIS message should have been signed with an existing key. They should not have released a new key in this message.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n4txyud25a25
+  mastodon: https://hcommons.social/@mpe/117800512155956068
 - id: '20261217073349'
   date: '2026-12-17T07:33:49.369357+00:00'
   text: Anna's Archive, one of the largest public pirate/Shadow Libraries, has been shut down. This smacks of AI companies pulling up the ladder. We know they bought AA's data. Now it has been shut down (to prevent others using it as training material?). Will be interesting to see who acted.
