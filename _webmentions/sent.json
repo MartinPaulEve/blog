@@ -18266,6 +18266,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261217070248": {
+   "content_hash": "46c8db4737b1d9e38e6067cc37cd2732820e694a025ef17b74e1191207804763",
+   "sent": {
+    "https://latestartrek.substack.com/p/star-trek-the-newspaper-comic-strip": {
+     "at": "2026-12-17T07:03:55+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
