@@ -18275,6 +18275,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261218071640": {
+   "content_hash": "05b390cb30284391a68fab335e2a0ae8f54216a7ed8fff6274582e8cdc6ae068",
+   "sent": {
+    "https://latestartrek.substack.com/p/my-star-trek-novel-year-in-review": {
+     "at": "2026-12-18T07:17:47+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
