@@ -94,15 +94,15 @@ Then, when upgrading [Immich](https://immich.app/) on my personal systems to [v.
 
 So, of course, a central question is cost. I think it's not bad: $3 per month for built-in 500GB. Then it's $6.50/month per extra terabyte.
 
-![Pricing at Futo Backup showing $3 for 500GB and then $6.50 per TB thereafter](/images/futo1.png "Pricing at Futo Backup")
+<img src="/images/futo1.png" alt="Pricing at Futo Backup showing $3 for 500GB and then $6.50 per TB thereafter" style="max-width:100%;"/>
 
 Storage is good (they are using Hetzner, just as I was going to):
 
-![Storage at Futo Backup, showing Stored in the EU, end-to-end encrypted, an open beta, and a link to the helps docs](/images/futo2.png "Storage at Futo Backup")
+<img src="/images/futo2.png" alt="Storage at Futo Backup, showing Stored in the EU, end-to-end encrypted, an open beta, and a link to the helps docs" style="max-width:100%;"/>
 
 Speed is definitely good (though I think this may have been within the same data center for my Immich test):
 
-![Speed at Futo Backup, showing 921Mbps](/images/futo3.png "Speed at Futo Backup")
+<img src="/images/futo3.png" alt="Speed at Futo Backup, showing 921Mbps" style="max-width:100%;"/>
 
 It's [all open-source](https://github.com/futo-org/backups) so you can see the restic and Hetzner links in the codebase. See, for just one instance, `packages/yucca-api/src/repositories/topology.repository.spec.ts`:
 
