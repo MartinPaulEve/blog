@@ -10,6 +10,8 @@ dependencies = [
     "gunicorn>=22.0",
     "requests>=2.32",
     "dnspython>=2.9.2",
+    "urllib3>=2.8.0",
+    "certfi>=2026.10.18",
 ]
 
 [dependency-groups]
