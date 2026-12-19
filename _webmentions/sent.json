@@ -18284,6 +18284,16 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261219075825": {
+   "content_hash": "a5fea20aca167a73d479daf277075ffc3bdf1013155111ee60e9ff92742033c0",
+   "sent": {
+    "https://shkspr.mobi/blog/2026/12/crossing-the-unread-book-event-horizon/": {
+     "at": "2026-12-19T07:59:45+00:00",
+     "endpoint": "https://shkspr.mobi/blog/wp-json/webmention/1.0/endpoint",
+     "status": 200
+    }
+   }
   }
  }
 }
