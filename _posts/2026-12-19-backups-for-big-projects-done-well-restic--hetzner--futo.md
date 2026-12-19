@@ -86,6 +86,7 @@ references:
     name: FUTO Backups Docs
     type: WebSite
     url: https://docs.futo.cloud/
+atUri: "at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n4zuk3n6m22w"
 ---
 When we had [a security breach at Knowledge Commons](https://about.hcommons.org/2026/10/09/in-the-wake/) earlier this year, the immediate priority was to remediate the vulnerability and get the site back online. The next priority was to ensure and cement the widespread geo-redundancy of our backups. To that end, I built a tool using [restic](https://restic.net/) as the foundation and using [Hetzner](https://www.hetzner.com/) as the server infrastructure.
 
