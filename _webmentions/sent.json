@@ -18294,6 +18294,15 @@
      "status": 200
     }
    }
+  },
+  "/thoughts/2026-12/#t20261219084903": {
+   "content_hash": "3d82c1af6ed311b3ef241e6042f7bfd07373e57716136c5df5d6cd115f249a38",
+   "sent": {
+    "https://journals.sagepub.com/doi/full/10.1177/20539517261494678": {
+     "at": "2026-12-19T08:50:16+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
