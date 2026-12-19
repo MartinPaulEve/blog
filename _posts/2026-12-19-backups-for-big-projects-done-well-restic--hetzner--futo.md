@@ -125,8 +125,8 @@ So I think:
 - s3fs mount everything we need to backup into a structure on that device (including Works and WordPress etc.). So basically build a structure that has all of our stuff to backup in it. 
 - - We'd need to test how this wrapper/restic will navigate mount-points and symlink traversal. Also, whether using s3fs within the backup structure incurs outsized transactional costs in listing, checksums, comparison etc.
 - Setup the FUTO backup client (on a Debian system, literally just: sudo apt install futo-backups-cli futo-backups-helper)
-- Get a FUTO account: [Join the beta | FUTO Backups Docs](https://docs.futo.cloud/getting-started/beta).
-- Link the backup system to the local backup structure, including the mount points that point to S3. [Set up a Linux server | FUTO Backups Docs](https://docs.futo.cloud/getting-started/linux-server).
+- Get a FUTO account: [Join the beta](https://docs.futo.cloud/getting-started/beta).
+- Link the backup system to the local backup structure, including the mount points that point to S3. [Set up a Linux server](https://docs.futo.cloud/getting-started/linux-server).
 - Then setup the scheduled backup -- which the tool seems to support itself, rather than needing to fiddle in cron.
 
 We could even [just run it in a docker container](https://docs.futo.cloud/getting-started/standalone), mounting what we want inside. It really does look too-good-to-be-true.
