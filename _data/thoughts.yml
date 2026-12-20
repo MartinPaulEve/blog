@@ -1,3 +1,11 @@
+- id: '20261220142457'
+  date: '2026-12-20T14:24:57.737029+00:00'
+  text: 'Three Sunday doors appear before me. 1. Do the peer review. 2. Fall asleep on the sofa. 3. Attempt the peer review but fall asleep anyway.
+
+
+    I walk towards the third door.'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n54a36rkm226
+  mastodon: https://hcommons.social/@mpe/117819094622467260
 - id: '20261219161501'
   date: '2026-12-19T16:15:01.347490+00:00'
   text: Immich launches on the open beta of FUTO Backup. FB's based on restic + Hetzner. I was building this identical solution; restic is a solid backup solution and Hetzner seems the only EU host not mired in misconduct(?) https://eve.gd/2026/12/19/backups-for-big-projects-done-well-restic-hetzner-futo/
