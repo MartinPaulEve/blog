@@ -393,3 +393,47 @@ class TestParsePostLastModified:
         post = tmp_path / "2026-09-05-d-post.md"
         post.write_text("---\ntitle: T\ndate: 2026-09-05\n---\nBody.\n")
         assert parse_post(post).last_modified is None
+
+
+# "restic + hetzner = FUTO" lost its "+" and "=" at slugification: the
+# filename keeps the resulting -- runs, while the site's permalink
+# slugifier collapses them, so the live URL and every derivative named
+# after it have single hyphens.
+HYPHEN_RUN_SLUG = "2026-12-19-backups-done-well-restic--hetzner--futo"
+HYPHEN_RUN_SITE_NAME = "2026-12-19-backups-done-well-restic-hetzner-futo"
+
+
+class TestHyphenRunSlugs:
+    def test_canonical_url_collapses_hyphen_runs_like_the_permalink(self):
+        assert canonical_url(HYPHEN_RUN_SLUG) == (
+            "https://eve.gd/2026/12/19/backups-done-well-restic-hetzner-futo/"
+        )
+
+    def test_canonical_url_drops_edge_hyphens_of_the_title(self):
+        assert canonical_url("2026-12-19--leading-and-trailing-") == (
+            "https://eve.gd/2026/12/19/leading-and-trailing/"
+        )
+
+    def test_site_slug_collapses_hyphen_runs(self):
+        from kcworks_uploader.posts import site_slug
+
+        assert site_slug(HYPHEN_RUN_SLUG) == HYPHEN_RUN_SITE_NAME
+
+    def test_site_slug_keeps_the_hyphen_before_an_escaped_character(self):
+        # The run here is made by URL-escaping (x-ä -> x-%C3%A4 -> x--C3-A4),
+        # after the permalink was slugified, so it survives on disk.
+        from kcworks_uploader.posts import site_slug
+
+        assert site_slug("2021-08-19-x-ät") == "2021-08-19-x--C3-A4t"
+
+    def test_finds_the_pdf_cached_under_the_collapsed_name(self, tmp_path):
+        (tmp_path / ".pdf_cache").mkdir()
+        cached = tmp_path / ".pdf_cache" / f"{HYPHEN_RUN_SITE_NAME}.pdf"
+        cached.write_bytes(b"%PDF")
+        assert find_pdf(tmp_path, HYPHEN_RUN_SLUG) == cached
+
+    def test_finds_the_pdf_built_under_the_collapsed_name(self, tmp_path):
+        (tmp_path / "_site" / "PDF").mkdir(parents=True)
+        built = tmp_path / "_site" / "PDF" / f"{HYPHEN_RUN_SITE_NAME}.pdf"
+        built.write_bytes(b"%PDF")
+        assert find_pdf(tmp_path, HYPHEN_RUN_SLUG) == built

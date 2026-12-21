@@ -68,7 +68,17 @@ def canonical_url(slug: str, base: str = "https://eve.gd") -> str:
     if not match:
         raise ValueError(f"Slug {slug!r} does not start with a YYYY-MM-DD date")
     year, month, day, title = match.groups()
-    return f"{base}/{year}/{month}/{day}/{title}/"
+    return f"{base}/{year}/{month}/{day}/{_permalink_title(title)}/"
+
+
+def _permalink_title(title: str) -> str:
+    """The title as the site's permalink slugifier spells it: hyphen runs
+    collapsed and no edge hyphens.
+
+    Characters dropped from a title when its filename is made (such as
+    "+" or "&") leave ``--`` in the filename, but never in the live URL.
+    """
+    return re.sub(r"-{2,}", "-", title).strip("-")
 
 
 def site_slug(slug: str) -> str:
@@ -77,7 +87,15 @@ def site_slug(slug: str) -> str:
 
     Mirrors the blog's OgImage.slug convention, under which the PDF and OG
     derivatives of a post with non-ASCII characters in its name are cached
-    (e.g. ``gerät`` becomes ``ger-C3-A4t``)."""
+    (e.g. ``gerät`` becomes ``ger-C3-A4t``). The name derives from the
+    post's URL, so hyphen runs in the title collapse first, as they do in
+    the permalink."""
+    match = DATED_SLUG_RE.match(slug)
+    if match:
+        year, month, day, title = match.groups()
+        slug = f"{year}-{month}-{day}-{_permalink_title(title)}"
+    else:
+        slug = _permalink_title(slug)
     return re.sub(r"[^A-Za-z0-9._-]+", "-", quote(slug))
 
 
