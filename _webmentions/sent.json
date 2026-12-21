@@ -18375,6 +18375,15 @@
     }
    }
   },
+  "/thoughts/2026-12/#t20261221075134": {
+   "content_hash": "55c8b32cbae6e5cc648be652baa41ddcd177f3cc3d018fb7fbe2ca7c5d47486d",
+   "sent": {
+    "https://reimaginingsc.hcommons.org/": {
+     "at": "2026-12-21T07:52:35+00:00",
+     "endpoint": null
+    }
+   }
+  },
   "/thoughts/2026-12/#t20261221082554": {
    "content_hash": "1bb09597b25f4ad531320aade58581a61714ff93c10cde16ef0cf74050d62651",
    "sent": {
@@ -18384,12 +18393,13 @@
     }
    }
   },
-  "/thoughts/2026-12/#t20261221075134": {
-   "content_hash": "55c8b32cbae6e5cc648be652baa41ddcd177f3cc3d018fb7fbe2ca7c5d47486d",
+  "/thoughts/2026-12/#t20261221125026": {
+   "content_hash": "79da14588d0d409b5f65756ff026845eb2d2915035a11ceb043021fa6b66d583",
    "sent": {
-    "https://reimaginingsc.hcommons.org/": {
-     "at": "2026-12-21T07:52:35+00:00",
-     "endpoint": null
+    "https://blog.front-matter.de/posts/rogue-scholar-has-become-a-membership-organization/": {
+     "at": "2026-12-21T12:51:32+00:00",
+     "endpoint": "https://blog.front-matter.de/webmentions/receive/",
+     "status": 202
     }
    }
   }

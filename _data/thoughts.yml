@@ -1,3 +1,11 @@
+- id: '20261221125026'
+  date: '2026-12-21T12:50:26.102523+00:00'
+  text: 'Last week, Rogue Scholar held its inaugural General Assembly. I attended and have been initiated as a Founding Member for the organisation! Hurrah for preserving scholarly blogging! https://blog.front-matter.de/posts/rogue-scholar-has-become-a-membership-organization/ '
+  images:
+  - src: /assets/thoughts/20261221125026-1.png
+    alt: A photograph of the attending members at the Rogue Scholar General Assembly, including me, Martin Paul Eve.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n56lax6s462w
+  mastodon: https://hcommons.social/@mpe/117824385085317604
 - id: '20261221093124'
   date: '2026-12-21T09:31:24.733888+00:00'
   text: BitWarden allows you to store your SSH keys, which is a great portability measure. But it only supports Ed25519 for elliptic curve and RSA keys (SHA-256 and SHA-512). This does NOT encourage migration to post-quantum hybrids such as mldsa44-ed25519. Sigh.
