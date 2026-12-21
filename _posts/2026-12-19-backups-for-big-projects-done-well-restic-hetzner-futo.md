@@ -2,6 +2,8 @@
 title: "Backups for big projects done well?: restic + hetzner = FUTO Backup"
 layout: post
 date: 2026-12-19
+modified: 2026-12-21
+last_modified_at: 2026-12-21
 doi: https://doi.org/10.59348/y112t-bfk54
 roguescholar: https://rogue-scholar.org/records/79vrz-xx829
 atproto: at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n4zuk3n6m22w
@@ -89,6 +91,7 @@ references:
     type: WebSite
     url: https://docs.futo.cloud/
 atUri: "at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n4zuk3n6m22w"
+kcworks: https://works.hcommons.org/records/ax4n8-sgy10
 ---
 When we had [a security breach at Knowledge Commons](https://about.hcommons.org/2026/10/09/in-the-wake/) earlier this year, the immediate priority was to remediate the vulnerability and get the site back online. The next priority was to ensure and cement the widespread geo-redundancy of our backups. To that end, I built a tool using [restic](https://restic.net/) as the foundation and using [Hetzner](https://www.hetzner.com/) as the server infrastructure.
 
