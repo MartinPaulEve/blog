@@ -1,3 +1,8 @@
+- id: '20261221093124'
+  date: '2026-12-21T09:31:24.733888+00:00'
+  text: BitWarden allows you to store your SSH keys, which is a great portability measure. But it only supports Ed25519 for elliptic curve and RSA keys (SHA-256 and SHA-512). This does NOT encourage migration to post-quantum hybrids such as mldsa44-ed25519. Sigh.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n56a524abt2l
+  mastodon: https://hcommons.social/@mpe/117823602290291506
 - id: '20261221082554'
   date: '2026-12-21T08:25:54.337943+00:00'
   text: "Adam Kotsko on whence your news. \n\nhttps://adamkotsko.substack.com/p/cashing-out-of-capitalism"
