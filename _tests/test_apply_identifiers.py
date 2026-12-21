@@ -236,3 +236,44 @@ def test_post_without_atproto_doc_flagged():
     mapping, anomalies = apply_identifiers.build_mapping(posts, _records(), _atdocs())
     assert mapping["2099-01-01-future.md"]["atproto"] is None
     assert any("2099-01-01-future.md" in a for a in anomalies)
+
+
+def _hyphen_run_record():
+    # "restic + hetzner = FUTO" lost its "+" and "=" at slugification: the
+    # filename keeps the resulting -- runs, the live URL collapses them.
+    return {
+        "id": "fffff-66666",
+        "doi": "10.59348/fffff-doi06",
+        "url": "https://eve.gd/2026/12/19/backups-done-well-restic-hetzner-futo/",
+        "created": "2026-12-19T00:00:00+00:00",
+    }
+
+
+def test_doi_match_survives_hyphen_runs_in_the_filename_slug():
+    fname = "2026-12-19-backups-done-well-restic--hetzner--futo.md"
+    posts = [
+        {
+            "file": fname,
+            "doi": "https://doi.org/10.59348/fffff-doi06",
+            "path": "/2026/12/19/backups-done-well-restic--hetzner--futo",
+        },
+    ]
+    mapping, anomalies = apply_identifiers.build_mapping(posts, [_hyphen_run_record()], [])
+    assert mapping[fname]["roguescholar"] == "https://rogue-scholar.org/records/fffff-66666"
+    assert not any("slug mismatch" in a for a in anomalies)
+
+
+def test_path_fallback_survives_hyphen_runs_in_the_filename_slug():
+    fname = "2026-12-19-backups-done-well-restic--hetzner--futo.md"
+    posts = [
+        {"file": fname, "doi": None, "path": "/2026/12/19/backups-done-well-restic--hetzner--futo"},
+    ]
+    atdocs = [
+        {
+            "uri": "at://did:plc:x/site.standard.document/rkey6",
+            "path": "/2026/12/19/backups-done-well-restic-hetzner-futo",
+        },
+    ]
+    mapping, _anomalies = apply_identifiers.build_mapping(posts, [_hyphen_run_record()], atdocs)
+    assert mapping[fname]["roguescholar"] == "https://rogue-scholar.org/records/fffff-66666"
+    assert mapping[fname]["atproto"] == "at://did:plc:x/site.standard.document/rkey6"

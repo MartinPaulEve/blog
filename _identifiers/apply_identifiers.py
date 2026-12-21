@@ -73,7 +73,13 @@ def _normalize_path(path_or_url):
     if not path_or_url:
         return None
     path = re.sub(r"^https?://[^/]+", "", path_or_url.strip())
-    return unquote(path).rstrip("/").lower()
+    path = unquote(path).rstrip("/").lower()
+    # The slugifier collapses hyphen runs (dropped characters such as
+    # "+" or "&" leave -- in the filename slug) and never leaves edge
+    # hyphens, so the live URL has single hyphens where the filename
+    # may not.
+    path = re.sub(r"-{2,}", "-", path)
+    return re.sub(r"(^|/)-+|-+(?=/|$)", r"\1", path)
 
 
 def _slug(path):
