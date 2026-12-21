@@ -3,6 +3,8 @@ title: "Backups for big projects done well?: restic + hetzner = FUTO Backup"
 layout: post
 date: 2026-12-19
 doi: https://doi.org/10.59348/y112t-bfk54
+roguescholar: https://rogue-scholar.org/records/79vrz-xx829
+atproto: at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n4zuk3n6m22w
 categories:
 - Scholarly Communications
 - Publishing Technology
