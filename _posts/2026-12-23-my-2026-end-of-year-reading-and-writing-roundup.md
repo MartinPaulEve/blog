@@ -16,7 +16,7 @@ image:
 atUri: "at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n5dyqdqywz2h"
 ---
 
-Fuck 2026. Every year I do a roundup of what I have been up to reading and writing. It's my own historical survey, really. 
+I did not enjoy 2026. Every year I do a roundup of what I have been up to reading and writing. It's my own historical survey, really. 
 
 Every year I also seem to write about how it's been a tough year for my health. This year has been absolutely awful. I developed chronic norovirus and then severe malnutrition as a result, and was hospitalized for three months. Upon discharge, I now need to have hemodialysis five days per week and IV feeding six days per week. It is a grueling, degrading regime.
 
