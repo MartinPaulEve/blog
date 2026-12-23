@@ -12,6 +12,7 @@ image:
   creditlink: "https://eve.gd"
   feature: Broadstairs.png
   title: "Broadstairs in the winter light"
+atUri: "at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n5dyqdqywz2h"
 ---
 
 Fuck 2026. Every year I do a roundup of what I have been up to reading and writing. It's my own historical survey, really. 
