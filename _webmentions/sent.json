@@ -18402,6 +18402,33 @@
      "status": 202
     }
    }
+  },
+  "/thoughts/2026-12/#t20261223115402": {
+   "content_hash": "80857ccbe43076387be39b085d93f901ef130f4cdf777eab45c050f7c6a1a0b7",
+   "sent": {
+    "https://github.com/context-dot-dev/slopsans": {
+     "at": "2026-12-23T11:55:23+00:00",
+     "endpoint": null
+    }
+   }
+  },
+  "/thoughts/2026-12/#t20261223122648": {
+   "content_hash": "6d16b4e2ca9c597a267203d9b38a7d2597ab4a8701bb9e616d1530f3b1a6e289",
+   "sent": {
+    "https://progressivegeographies.com/2026/12/20/a-term-of-teaching-european-political-theory/": {
+     "at": "2026-12-23T12:28:03+00:00",
+     "endpoint": null
+    }
+   }
+  },
+  "/thoughts/2026-12/#t20261223132207": {
+   "content_hash": "9b800c0510317ffc96ffa3bad3f2e96c407e4c3743b0eeafad91c0eac0231473",
+   "sent": {
+    "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/": {
+     "at": "2026-12-23T13:23:24+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
