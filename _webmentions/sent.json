@@ -18420,6 +18420,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261223132207": {
+   "content_hash": "9b800c0510317ffc96ffa3bad3f2e96c407e4c3743b0eeafad91c0eac0231473",
+   "sent": {
+    "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/": {
+     "at": "2026-12-23T13:23:24+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
