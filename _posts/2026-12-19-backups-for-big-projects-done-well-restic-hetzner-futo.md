@@ -93,6 +93,7 @@ references:
 atUri: "at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n4zuk3n6m22w"
 kcworks: https://works.hcommons.org/records/ax4n8-sgy10
 biron: https://eprints.bbk.ac.uk/id/eprint/58345/
+smolpub: backups-for-big-projects-done-well-restic-hetzner-futo
 ---
 When we had [a security breach at Knowledge Commons](https://about.hcommons.org/2026/10/09/in-the-wake/) earlier this year, the immediate priority was to remediate the vulnerability and get the site back online. The next priority was to ensure and cement the widespread geo-redundancy of our backups. To that end, I built a tool using [restic](https://restic.net/) as the foundation and using [Hetzner](https://www.hetzner.com/) as the server infrastructure.
 
