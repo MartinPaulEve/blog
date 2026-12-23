@@ -4,6 +4,9 @@ layout: post
 date: 2026-12-23
 doi: https://doi.org/10.59348/1ebrk-a2988
 biron: https://eprints.bbk.ac.uk/id/eprint/58349/
+kcworks: https://works.hcommons.org/records/4hkqm-v6876
+roguescholar: https://rogue-scholar.org/records/ewp59-89n70
+atproto: at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n5dyqdqywz2h
 categories:
 - Higher Education
 - Digital Humanities
