@@ -3,6 +3,7 @@ title: "My 2026 end-of-year scholarly roundup"
 layout: post
 date: 2026-12-23
 doi: https://doi.org/10.59348/1ebrk-a2988
+biron: https://eprints.bbk.ac.uk/id/eprint/58349/
 categories:
 - Higher Education
 - Digital Humanities
