@@ -18518,6 +18518,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261227111153": {
+   "content_hash": "89af708491e3966cc43c3f6ff6e7485579a3214c43a27c21574442ae5438928e",
+   "sent": {
+    "https://asahilinux.org/2026/12/progress-report-7-4/": {
+     "at": "2026-12-27T11:13:08+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
