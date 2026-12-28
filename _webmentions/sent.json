@@ -18563,6 +18563,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261228105923": {
+   "content_hash": "4c27dd53985152abf902db4bfa5da4f5028dbe3d88aabc2890f5533f7d9864c8",
+   "sent": {
+    "https://latestartrek.substack.com/p/the-onboarding-process": {
+     "at": "2026-12-28T11:00:38+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
