@@ -17290,34 +17290,34 @@
    }
   },
   "/2026/12/29/crossrefs-dois-have-failed-their-promise-of-persistence/": {
-   "content_hash": "207ce4648f656125be46456ceac5824ef76aa4cb1260758d07133b3b43093e4f",
+   "content_hash": "0c43696fd934f6c5e0bbdcc9d5001351843645f35de8fc26718e79d7f2865777",
    "sent": {
     "https://bsky.app/profile/gbilder.com/post/3n5shjhulf22w": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     },
     "https://docs.pkp.sfu.ca/pkp-pn/en/": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     },
     "https://keepers.issn.org/keepers": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     },
     "https://lnkd.in/p/eYp3dshf": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     },
     "https://www.chrismarcum.com/marcum-blog/2026/12/28/The-Backend-Is-Unhealthy.html": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     },
     "https://www.crossref.org/documentation/member-setup/constructing-your-dois/": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     },
     "https://www.iastatedigitalpress.com/jlsc/article/id/16288/": {
-     "at": "2026-12-29T12:06:37+00:00",
+     "at": "2026-12-29T13:51:49+00:00",
      "endpoint": null
     }
    }
