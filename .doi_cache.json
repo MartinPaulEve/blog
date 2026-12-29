@@ -55174,5 +55174,212 @@
       ]
     },
     "subtype": "blog"
+  },
+  "10.64000/nbh4z-f9g04": {
+    "institution": [
+      {
+        "name": "Front Matter"
+      }
+    ],
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ],
+      "date-time": "2026-12-27T18:34:53Z",
+      "timestamp": 1798396493681,
+      "version": "4.11.3"
+    },
+    "posted": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          29
+        ]
+      ]
+    },
+    "group-title": "Crossref Blog",
+    "reference-count": 0,
+    "publisher": "Crossref",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              6,
+              29
+            ]
+          ],
+          "date-time": "2023-06-29T00:00:00Z",
+          "timestamp": 1687996800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              6,
+              29
+            ]
+          ],
+          "date-time": "2023-06-29T00:00:00Z",
+          "timestamp": 1687996800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "abstract": "<jats:p>Digital preservation is crucial to the \"persistence\" of persistent identifiers. Without a reliable archival solution, if a Crossref member ceases operations or there is a technical disaster, the identifier will no longer resolve. This is why the Crossref member terms insist that publishers make best efforts to ensure deposit in a reputable archive service.</jats:p>",
+    "DOI": "10.64000/nbh4z-f9g04",
+    "type": "posted-content",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          5,
+          13
+        ]
+      ],
+      "date-time": "2025-05-13T13:16:33Z",
+      "timestamp": 1747142193000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": "A Request for Comment - Automatic Digital Preservation and Self-Healing DOIs",
+    "prefix": "10.64000",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5589-8511",
+        "authenticated-orcid": false,
+        "given": "Martin Paul",
+        "family": "Eve",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Birkbeck, University of London, English and Humanities"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "10286",
+    "container-title": [],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.crossref.org/blog/a-request-for-comment-automatic-digital-preservation-and-self-healing-dois/",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.rogue-scholar.org/posts/10.64000/nbh4z-f9g04.md",
+        "content-type": "text/markdown",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://rogue-scholar.org/api/records/jng3v-46g05/files/10.64000_nbh4z-f9g04.pdf/content",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.rogue-scholar.org/posts/10.64000/nbh4z-f9g04.epub",
+        "content-type": "application/epub+zip",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.rogue-scholar.org/posts/10.64000/nbh4z-f9g04.xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          4
+        ]
+      ],
+      "date-time": "2026-09-04T14:58:43Z",
+      "timestamp": 1788533923000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.crossref.org/blog/a-request-for-comment-automatic-digital-preservation-and-self-healing-dois/"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          29
+        ]
+      ]
+    },
+    "references-count": 0,
+    "version": {
+      "version": "v1"
+    },
+    "URL": "http://dx.doi.org/10.64000/nbh4z-f9g04",
+    "relation": {
+      "is-version-of": [
+        {
+          "id-type": "doi",
+          "id": "10.64000/xfjcs-6zd26",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.64000/xfjcs-6zd26",
+          "asserted-by": "object"
+        }
+      ],
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "10.64000/crossref",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          29
+        ]
+      ]
+    },
+    "subtype": "blog"
   }
 }

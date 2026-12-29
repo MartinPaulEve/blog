@@ -511,9 +511,9 @@ bis-metrics-and-non-selective-qr-allocation:
   slug: bis-metrics-and-non-selective-qr-allocation
   synced: '2026-10-11'
 bitmask-values-for-wtbllook-wval-attribute-in-ooxml:
-  hash: 03a92720b2bd3bf3c92c136e9e6d9a8f17de287b347dfd30c7c53bab9505c624
+  hash: 0f03cf59e46a7e081690f0b7feae6464433596ef55657124028c69e187a4b37d
   slug: bitmask-values-for-wtbllook-wval-attribute-in-ooxml
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 blocking-my-crawl:
   hash: da7776cb3d6ce1e41780a4ee3f031087b8bb22dfc8116d7c9d94e810f3b8b345
   slug: blocking-my-crawl
@@ -814,6 +814,10 @@ crossref-member-practices-feedback-without-digital-preservation-there-is-no-digi
   hash: 8e610a2ed6b9e20d57f7890450fb9032409309955c876a96bfb6c9e6a52c2220
   slug: crossref-member-practices-feedback-without-digital-preservation-there-is-no-digital-persistence
   synced: '2026-10-11'
+crossrefs-dois-have-failed-their-promise-of-persistence:
+  hash: ae7cfe3e3c92680c28b3274156b4b8e781af054f41f40a186a556609f1e1a8ff
+  slug: crossrefs-dois-have-failed-their-promise-of-persistence
+  synced: '2026-12-29'
 crossword-helper-for-android:
   hash: eb32916e3cf8f7c08f7e692c358b8318e8eb7de71c9c013de35a1bfac00979a1
   slug: crossword-helper-for-android
@@ -863,21 +867,21 @@ day-2-of-twenty-first-century-literature-conference-at-birkbeck:
   slug: day-2-of-twenty-first-century-literature-conference-at-birkbeck
   synced: '2026-10-11'
 dear-publisher-2:
-  hash: 7018a328dbde20b4fc102fc8ed41e39d2e2b293f53292039097fa17b76b479ba
+  hash: 622a13cf3ef63472becbc16733d02cb0ebab6ed736403106debfaa14fbddccea
   slug: dear-publisher-2
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 dear-top-journal-1-year-and-4-months-to-review-is-too-long:
-  hash: 4140eae37737bfc8df7974567b61f174b7ac76a7c7209d2d5a35f0c388db780b
+  hash: ffcb7d0bc0620a182f463665372108487ea891805374c2de808b97b3e7324f45
   slug: dear-top-journal-1-year-and-4-months-to-review-is-too-long
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 dear-walt:
   hash: 8edbf6df284310623015e210cdf7245bb9b1ad120108cc86cf0bdef87de2fb7e
   slug: dear-walt
   synced: '2026-10-11'
 debugging-metypeset-using-a-git-filesystem:
-  hash: 6e2c9dfce09ce4311eeb5733b634f1e90bb06f3a00501b5d2dec0f882c75a885
+  hash: 4873d18a0471da6fa5766811b3de8eb1f01a47c8daafbb7b4e064d8029ff40b9
   slug: debugging-metypeset-using-a-git-filesystem
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 define-impact:
   hash: 5a0c67ea5ace7339277c36ef64cf4b21cf4776873fcc83c189835575283d6686
   slug: define-impact
@@ -899,9 +903,9 @@ designing-an-open-source-oa-toolchain-for-books:
   slug: designing-an-open-source-oa-toolchain-for-books
   synced: '2026-10-11'
 determining-glyph-availability-for-fop:
-  hash: 008863e791bb6bb9117ed7c9e8e80494cbba473bcd6813d258fba3a87ec500b9
+  hash: 5eff1254b9b3f7ca976ee9066935bb0788acf7985e73b1f1eca2bf146c65003b
   slug: determining-glyph-availability-for-fop
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 dialectic-of-enlightenment-2011:
   hash: c8aaa30d872c6d712bd58d73496af771209c1610bac669ae987103f1557a8d45
   slug: dialectic-of-enlightenment-2011
@@ -975,9 +979,9 @@ dual-stage-sql-injection-attacks:
   slug: dual-stage-sql-injection-attacks
   synced: '2026-10-11'
 dumping-jats-from-zotero:
-  hash: 8ea857de53b89fd075f99f06149bb724b592fb4d1cf7988f16083554a93b2773
+  hash: 73e932aa2d1d4bad79d6464087dfa1ef408d043f3fbc00d9bd0b859ee149cddc
   slug: dumping-jats-from-zotero
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 e-books-copyright-infringement-theft-materiality-and-the-virtual:
   hash: 8afbef23e8e929a0fc88e41b076518b603e61aa3d3a7e55a12badeaae80054b9
   slug: e-books-copyright-infringement-theft-materiality-and-the-virtual
@@ -991,9 +995,9 @@ embargoing-metadata:
   slug: embargoing-metadata
   synced: '2026-10-11'
 enabling-a-triple-head-3-monitor-setup-on-linux-mint-16-petra-with-two-nvidia-cards:
-  hash: dce91a1391df46a4d5f1f4ebcbe3d73fa37566cd818e8a7361b0efadd924d3b2
+  hash: 248d316483e530e78b7085c7ace439306957286439067d850854215da7028872
   slug: enabling-a-triple-head-3-monitor-setup-on-linux-mint-16-petra-with-two-nvidia-cards
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 encrypted-partition-recovery-on-ubuntu-10-10:
   hash: 50272f9c1d16b75fdfff650698d57281cd458f8f91f81886f1298ed2bec2f5fe
   slug: encrypted-partition-recovery-on-ubuntu-10-10
@@ -1171,9 +1175,9 @@ ftp-url-fastsnap-parsing-in-net:
   slug: ftp-url-fastsnap-parsing-in-net
   synced: '2026-10-11'
 full-response-to-science-metrix-report-on-gold-oa-citation-rates:
-  hash: 6bb58496611ee6080b4257c8fe9a9649ce95f33fc2cfd5d6a731f525c352d66e
+  hash: dbccd412e214e90720374931de005d3807c2a01daacfc6647e52164786d41f92
   slug: full-response-to-science-metrix-report-on-gold-oa-citation-rates
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 funding-for-the-open-library-of-humanities-from-the-andrew-w-mellon-foundation:
   hash: e6ec1611f6e944fd9d10c495030973bb7ef45bdfeb60178439df760114a0b9c1
   slug: funding-for-the-open-library-of-humanities-from-the-andrew-w-mellon-foundation
@@ -1243,9 +1247,9 @@ google-scholar-will-count-a-blog-post-as-an-article-if-its-cited-a-preservation-
   slug: google-scholar-will-count-a-blog-post-as-an-article-if-its-cited-a-preservation-suggesstion
   synced: '2026-10-11'
 gov-and-rcuk-responses-to-open-access-inquiry-eradicating-non-disclosure-clauses:
-  hash: 475e07e61c54b3c2c9e58d0adf46c2ed21dbc725d9a23201c01a178958c90584
+  hash: dab2068ff8d5a24043a55c31e1a2b844852781901a90782dd900e991ffc438f1
   slug: gov-and-rcuk-responses-to-open-access-inquiry-eradicating-non-disclosure-clauses
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 guardian-qa-summary-life-after-a-phd:
   hash: 1c24b341c3dba25169396a430b87513af2a3c1c1fee7a7fd4f98fe60ced238bc
   slug: guardian-qa-summary-life-after-a-phd
@@ -1283,9 +1287,9 @@ happy-85th-birthday-michel-foucault:
   slug: happy-85th-birthday-michel-foucault
   synced: '2026-10-11'
 has-the-licensing-battle-been-deferred-in-the-latest-hefce-document:
-  hash: f3116d93c3da82fd8f6e55c1a26bfac97030ec2db5d70e7391bd7b355009649c
+  hash: 68d74bccecd48191cb6782b488e46c726e53c3575100f28c602d322bcc7b80d5
   slug: has-the-licensing-battle-been-deferred-in-the-latest-hefce-document
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 have-you-read-david-mitchells-cloud-atlas-if-so-which-of-the-two-very-different-versions:
   hash: a643fbab623458d6bcb574612cf93c26dd2d2ebef9e115c7b76f361c5633cbd1
   slug: have-you-read-david-mitchells-cloud-atlas-if-so-which-of-the-two-very-different-versions
@@ -1419,9 +1423,9 @@ hefce-ref2020-ir-deposit-and-embargoes:
   slug: hefce-ref2020-ir-deposit-and-embargoes
   synced: '2026-10-11'
 hefce-the-state-of-open-access-in-the-uk-and-post-2014-ref:
-  hash: 73fb91c0b3d8bcd09240e89013e7ae53cd967d82e41c466f113fe8370e3822d4
+  hash: 8153c67dd7fa586c21f1867c3f6c9ecb88e14fd9234ebf55dec420901ad5b6ce
   slug: hefce-the-state-of-open-access-in-the-uk-and-post-2014-ref
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 hefces-post-2014-open-access-policy-the-short-what-you-need-to-know-version:
   hash: ab313f2c58280d18ee2891db1e0cf2332b4900d93ae82edbad32a0cc11b89885
   slug: hefces-post-2014-open-access-policy-the-short-what-you-need-to-know-version
@@ -1799,9 +1803,9 @@ joe-ortons-defaced-books-at-the-islington-museum:
   slug: joe-ortons-defaced-books-at-the-islington-museum
   synced: '2026-10-11'
 joining-the-uk-national-monographs-strategy-expert-panel:
-  hash: 618894c6df314a83161c0a984dbaace888287818e932a82b90fd52e2db2172ca
+  hash: 9f245e7c5201e51d87aabcd4a904972bb42e89ce940443e22aad2e480d57289f
   slug: joining-the-uk-national-monographs-strategy-expert-panel
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 jottings-on-academic-freedom-and-plan-s:
   hash: ecc4e224440ff88356fb532358d5b69ffe9811a7c7bbe3c4a71fbe32ca84f299
   slug: jottings-on-academic-freedom-and-plan-s
@@ -2107,9 +2111,9 @@ my-new-book-literature-against-criticism-is-published-today:
   slug: my-new-book-literature-against-criticism-is-published-today
   synced: '2026-10-11'
 my-personal-response-to-the-ttip-consultation:
-  hash: d72ab29ff987ca8547a984725cc6fde7378c71afc4360d9cd10514966f665d35
+  hash: 0d71efdaf445f387eae53b2e1703c37a7af5822c96a4b8e2ef10fb83b2a5c677
   slug: my-personal-response-to-the-ttip-consultation
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 my-recent-work-at-berfrois:
   hash: ff6a2692d11a7eea2639110c7b6f02511c0c410fa8ad7a8c0b5c226043fbee37
   slug: my-recent-work-at-berfrois
@@ -2471,9 +2475,9 @@ open-access-monographs-and-the-ref-after-ref-2021:
   slug: open-access-monographs-and-the-ref-after-ref-2021
   synced: '2026-10-11'
 open-access-monographs-and-working-for-publishers-for-free:
-  hash: f4ec20abfe19ebb1cc36406cdff985800f68d94824b1c50e5b1fdc3e54a58fbd
+  hash: 7279f3cdcd1c7881b14a20be68a5ac6963da628322d91bd3d92f27a2292fc331
   slug: open-access-monographs-and-working-for-publishers-for-free
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 open-access-monographs-misrepresented:
   hash: f1108872b06b971f2a1e815a4432d3dcf98ce9e45277734689a3d0f30331c47d
   slug: open-access-monographs-misrepresented
@@ -2743,9 +2747,9 @@ publication-the-botnet-webs-of-hegemonyzombies-who-publish-in-zombies-in-the-aca
   slug: publication-the-botnet-webs-of-hegemonyzombies-who-publish-in-zombies-in-the-academy-bristol-intellect-2013
   synced: '2026-10-11'
 publication-the-means-of-re-production-expertise-open-tools-standards-and-communication:
-  hash: 1cae9394ec2427c904d9c40ba221cb724953b59dfca4692a5cae910199424eed
+  hash: f347f09acb9d5fe4f3418265ee8e0f230b7688f451d3747f2b776704c9b426fc
   slug: publication-the-means-of-re-production-expertise-open-tools-standards-and-communication
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 publication-thomas-pynchon-david-foster-wallace-and-the-problems-of-metamodernism-post-millennial-post-postmodernism:
   hash: 64cbe958d3078c25d787132d1b58685d24d8e469823fe267ce3cd4d4c686026d
   slug: publication-thomas-pynchon-david-foster-wallace-and-the-problems-of-metamodernism-post-millennial-post-postmodernism
@@ -2875,9 +2879,9 @@ reloading-sqlite-databases-in-django-when-there-have-been-external-changes:
   slug: reloading-sqlite-databases-in-django-when-there-have-been-external-changes
   synced: '2026-10-11'
 rendering-mathml-in-xslfo-to-pdf-using-fop:
-  hash: 5ae00a32e5a3fb6b9cad7a90b1acda9d54002e97c6e5e27d3bb07fc3a2a1e0da
+  hash: 7c37d786c290bca7951b5157bb44a946b3e6dcd9e764496a8f15a37dfbad166e
   slug: rendering-mathml-in-xslfo-to-pdf-using-fop
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 replacing-openvpn-with-wireguard-including-on-synology-devices:
   hash: 63d537ee754876ad306449d5033d9bd6a309238278928e26783582e047479b3c
   slug: replacing-openvpn-with-wireguard-including-on-synology-devices
@@ -3203,9 +3207,9 @@ sxsw-panel-vote-to-get-open-access-on-the-agenda:
   slug: sxsw-panel-vote-to-get-open-access-on-the-agenda
   synced: '2026-10-11'
 symposium-on-david-mitchell-9th-may-london:
-  hash: f4550fe39ecc8eaf4fb30da351ca0d7d2f4bc65841b235c5dc1c9b5afaaa220a
+  hash: 6891637084217b93a9b01e5795b5454a2883bb3d4bc274149abbe769a09db87c
   slug: symposium-on-david-mitchell-9th-may-london
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 talawas-waiting-for-godot:
   hash: eba4632240a14a8847ab714a711d2a03f9f9992e7516bda44a8cfa22f159863f
   slug: talawas-waiting-for-godot
@@ -3311,9 +3315,9 @@ the-current-state-of-evusheld-tixagevimabcilgavimab-in-the-uk:
   slug: the-current-state-of-evusheld-tixagevimabcilgavimab-in-the-uk
   synced: '2026-10-11'
 the-democracy-we-do-not-want:
-  hash: ea55895dca53bafd53e11b73a9567d4d53a5158e9a6bab373120a453ef8a42e4
+  hash: e982b8e9ba408ca87fd6962404b0be9a658a625dde4f77097b46140fa52eb372
   slug: the-democracy-we-do-not-want
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 the-edited-collection-and-its-discontents:
   hash: 783178017b5c72f5470a998e3df1c5d4d1ee8d0e196377d234e88fdae29d7e18
   slug: the-edited-collection-and-its-discontents
@@ -3503,9 +3507,9 @@ the-supervisory-frustrations-of-ahrc-dtps:
   slug: the-supervisory-frustrations-of-ahrc-dtps
   synced: '2026-10-11'
 the-tax-his-land-meme-and-its-discontents-me:
-  hash: 3dabbf275c5149713b855d37ba48c632f6d973a2a37d171123bae3d9eb5e43ce
+  hash: 93618fc2d74873c3f2e4b7f9acc9b5a4dc92ceac2f8ab42164b2c0eb16444e30
   slug: the-tax-his-land-meme-and-its-discontents-me
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 the-tender-document-for-the-european-commissions-open-access-platform-asks-for-an-awful-lot:
   hash: ce4d8eada15d0f648eb93587826b42e71e1bb3efec38bae1eef6eb317909d0e6
   slug: the-tender-document-for-the-european-commissions-open-access-platform-asks-for-an-awful-lot
@@ -3927,9 +3931,9 @@ who-knows-where-the-time-goes:
   slug: who-knows-where-the-time-goes
   synced: '2026-10-11'
 who-owns-a-prezi:
-  hash: e49021662f817d03bdbc6e9f6a68ecda345b0d3710772e1bcfcd9dc5d07bb82c
+  hash: 789143c11fec7ddba7741a5567c1ed0ab2770d0a8a6ef777f0efe20dd0dafa9a
   slug: who-owns-a-prezi
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 who-was-responsible-for-the-toby-young-ofs-debacle:
   hash: a59a9329b8a3907ee5ec5fd48f3cdcf0b9f82c8eb3b280cb0ab7c147b3615685
   slug: who-was-responsible-for-the-toby-young-ofs-debacle
@@ -4003,9 +4007,9 @@ words-in-memory-of-troy-davis:
   slug: words-in-memory-of-troy-davis
   synced: '2026-10-11'
 work-on-open-access-technology-get-a-masters-degree-in-computer-science-funded-place:
-  hash: 94590b77f78a8763e5408056061da0cb4f742ba93d362a2e729ffe7170063d12
+  hash: 8cfc498b27be51a640b6f85adaea95811a2d04f34d5bc8545a91c04c851c34b1
   slug: work-on-open-access-technology-get-a-masters-degree-in-computer-science-funded-place
-  synced: '2026-12-23'
+  synced: '2026-12-29'
 wp-aspxrewriter-alpha-test:
   hash: 6765689c1d89d567743063f792eb16c3e62d690cf0d53ba56d279dbf3e4f2f30
   slug: wp-aspxrewriter-alpha-test
