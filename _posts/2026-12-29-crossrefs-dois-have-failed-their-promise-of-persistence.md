@@ -4,7 +4,7 @@ layout: post
 date: 2026-12-29
 doi: https://doi.org/10.59348/cgn22-za789
 biron: https://eprints.bbk.ac.uk/id/eprint/58351/
-kcworks: https://works.hcommons.org/records/qztxp-qkb11
+kcworks: https://works.hcommons.org/records/88519-2fc14
 roguescholar: https://rogue-scholar.org/records/dwz8a-59z62
 atproto: at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n5smftsxyp2l
 smolpub: crossrefs-dois-have-failed-their-promise-of-persistence
