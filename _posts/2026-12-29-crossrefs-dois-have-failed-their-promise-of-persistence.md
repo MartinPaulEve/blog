@@ -5,6 +5,8 @@ date: 2026-12-29
 doi: https://doi.org/10.59348/cgn22-za789
 biron: https://eprints.bbk.ac.uk/id/eprint/58351/
 kcworks: https://works.hcommons.org/records/qztxp-qkb11
+roguescholar: https://rogue-scholar.org/records/dwz8a-59z62
+atproto: at://did:plc:hnpt7ns2lecdujegbi6qkqqm/site.standard.document/3n5smftsxyp2l
 smolpub: crossrefs-dois-have-failed-their-promise-of-persistence
 categories:
 - Open Access
@@ -77,7 +79,7 @@ It has now got to the point where [people such as Curt Rice](https://lnkd.in/p/e
 
 These are the people who are managing the system of millions of links that now appear in scholarly publications **on the promise that they will be persistent**. We've just seen the first major prolonged outage of a major dominant academic publisher, and the DOI system totally failed. Our highly-cited work on the concept of "Excellence" in higher education research, for example? [Dead in the water right now](https://dx.doi.org/10.1057/palcomms.2016.105).
 
-Fortunately, a senior management figure at Crossref, Ginny Barber stepped in on LinkedIn to provide some suggestions:
+Fortunately, a senior management figure at Crossref, Ginny Hendricks stepped in on LinkedIn to provide some suggestions:
 
 > Were this a permanent outage, SN may have asked Crossref to redirect all their DOIs to the CLOCKSS copies (we do that for members when they disappear, **if they have preservation in place**). For smaller journals that are likely on OJS, the best option is the PKP Preservation Network (https://docs.pkp.sfu.ca/pkp-pn/en/) and/or Internet Archive. The Keepers Registry lists many good options, but it probably needs to include more global options (https://keepers.issn.org/keepers). National Libraries can play a key role here too
 
