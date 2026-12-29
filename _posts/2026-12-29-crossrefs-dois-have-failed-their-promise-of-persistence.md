@@ -3,6 +3,7 @@ title: "Crossref's DOIs have failed their promise of persistence"
 layout: post
 date: 2026-12-29
 doi: https://doi.org/10.59348/cgn22-za789
+biron: https://eprints.bbk.ac.uk/id/eprint/58351/
 smolpub: crossrefs-dois-have-failed-their-promise-of-persistence
 categories:
 - Open Access
