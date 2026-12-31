@@ -1,3 +1,14 @@
+- id: '20261231082557'
+  date: '2026-12-31T08:25:57.489941+00:00'
+  text: 'Further details on post-quantum transition. Don''t use DSA, certain DH IKE groups, Elliptic Curve Pairing-based cryptography or Prime Field Elliptic Curves other than P-384 or P-521 (such as EC DH P-256, EC DSA P-256, or Ed25519). https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/
+
+
+    Note that RSA seems unaffected.
+
+
+    Also: fuck the discourse of "winning" at the bottom here. It''s obscene.'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n5xb5egcdo25
+  mastodon: https://hcommons.social/@mpe/117879968374691434
 - id: '20261230124746'
   date: '2026-12-30T12:47:46.129777+00:00'
   text: 'Played a hilarious game yesterday called Brother Why? The premise is that you are a monk who has drawn a ridiculous doodle in an MS. Players get a random doodle and a Bible verse. Players then must justify why their doodle is actually a brilliant representation of the verse they have been handed!
