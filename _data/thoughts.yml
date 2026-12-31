@@ -1,3 +1,11 @@
+- id: '20261231112724'
+  date: '2026-12-31T11:27:24.735038+00:00'
+  text: 'OK, I have totally had it up to here. MusicBrainz, a totally brilliant, awesome API of music metadata is blocking the majority of API requests, because they are being hammered (presumably by AI bots). https://blog.metabrainz.org/2026/12/29/overloaded-apis-503-responses-and-the-global-rate-limit/
+
+
+    I have written loads of software on top of this that I use to generate websites etc. Now it''s all dead. None of it works.'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n5xlboqmrk2h
+  mastodon: https://hcommons.social/@mpe/117880681568684146
 - id: '20261231110012'
   date: '2026-12-31T11:00:12.627268+00:00'
   text: Just had a moment imagining if Voyager had gone with Tuvix for the rest of the show, ditching Tuvok and Neelix. Of course, it doesn't, because of the reset principle, but it would have been incredibly bold.

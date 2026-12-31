@@ -18623,6 +18623,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2026-12/#t20261231112724": {
+   "content_hash": "c1a21f6c9df8630a5ea6f255a33d7d86fc7daf49ce6b9196d744e677d2f0dd38",
+   "sent": {
+    "https://blog.metabrainz.org/2026/12/29/overloaded-apis-503-responses-and-the-global-rate-limit/": {
+     "at": "2026-12-31T11:28:27+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
