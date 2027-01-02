@@ -1,3 +1,11 @@
+- id: '20270102092321'
+  date: '2027-01-02T09:23:21.229430+00:00'
+  text: 'Now getting severe MLA ''27 envy. Many interesting panels. But impediments: 1. Unless they can dialyse me, I can''t go. 2. America right now. 3. Actually, MLA was a really lonely experience last time I went :/ https://mla.hcommons.org/groups/literary-and-cultural-theory/forum/topic/panel-at-mla-27-4/
+
+
+    It might be possible to set up the dialysis, with extreme planning. But I would have to pay several hundred quid ($400?), PER SESSION. And I am on dialysis 5 days per week. The panels would have to be REALLY good for that!'
+  bluesky: https://bsky.app/profile/eve.gd/post/3n64fbvyknb26
+  mastodon: https://hcommons.social/@mpe/117891518847306861
 - id: '20270102090923'
   date: '2027-01-02T09:09:23.389035+00:00'
   text: The Ubuntu upgrade experience has improved so radically since 2008, when I started using it. An old box I have just went from desktop -> server, then 22.04 -> 24.04 -> 26.04 this morning and it was pretty seamless, even over ssh. I use Nix these days on primary desktops, but this was pretty good.
