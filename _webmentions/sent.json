@@ -18650,6 +18650,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2027-01/#t20270102114625": {
+   "content_hash": "803053a8f116117aa22165fb03be5821fcd912711dd75459de7ee157d413aee3",
+   "sent": {
+    "https://latestartrek.substack.com/p/then-i-will-be-dead-and-you-will": {
+     "at": "2027-01-02T11:47:45+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
