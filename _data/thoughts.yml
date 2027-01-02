@@ -1,3 +1,11 @@
+- id: '20270102083432'
+  date: '2027-01-02T08:34:32.367842+00:00'
+  text: New release on tici taci! "Wolf", the last release of 2026, is a quirky, mid-tempo prowler with a solid bass guitar line. https://ticitaci.com/releases/duncan-gray-wolf.html
+  images:
+  - src: /assets/thoughts/20270102083432-1.jpg
+    alt: The cover for Duncan Gray's "Wolf" release on tici taci records
+  bluesky: https://bsky.app/profile/eve.gd/post/3n64ckg62u62q
+  mastodon: https://hcommons.social/@mpe/117891326596114345
 - id: '20270102081900'
   date: '2027-01-02T08:19:00.360074+00:00'
   text: 'I love overly broad statements in the schol. lit. that make sense in context, but seem pretentious without. "There is no need to rehearse the entire history of historiographic theory here". My own guilt: "Star Trek, we must not forget, is fictional".'

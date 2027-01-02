@@ -18632,6 +18632,15 @@
      "endpoint": null
     }
    }
+  },
+  "/thoughts/2027-01/#t20270102083432": {
+   "content_hash": "1bc8e519777d10af41f7aa5c61882fcc7f534619c6ba00f3775cffabdf954c71",
+   "sent": {
+    "https://ticitaci.com/releases/duncan-gray-wolf.html": {
+     "at": "2027-01-02T08:35:36+00:00",
+     "endpoint": null
+    }
+   }
   }
  }
 }
