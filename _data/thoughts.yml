@@ -1,3 +1,11 @@
+- id: '20270102084508'
+  date: '2027-01-02T08:45:08.188827+00:00'
+  text: Last night, we did painting-by-numbers beetles. I am not great at things like this that need fine motor control (I have really bad twitches) but they didn't turn out badly at all!
+  images:
+  - src: /assets/thoughts/20270102084508-1.jpg
+    alt: A picture of 4 beetles, created by painting-by-numbers. They are not anatomically accurate beetles (or bugs) but are green, yellow, purple-y and blue
+  bluesky: https://bsky.app/profile/eve.gd/post/3n64d5elmxb2d
+  mastodon: https://hcommons.social/@mpe/117891368324357684
 - id: '20270102083432'
   date: '2027-01-02T08:34:32.367842+00:00'
   text: New release on tici taci! "Wolf", the last release of 2026, is a quirky, mid-tempo prowler with a solid bass guitar line. https://ticitaci.com/releases/duncan-gray-wolf.html
