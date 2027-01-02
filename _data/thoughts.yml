@@ -1,3 +1,8 @@
+- id: '20270102081558'
+  date: '2027-01-02T08:15:58.980243+00:00'
+  text: The dogs have been in kennels over NY, while family are here. Today, THEY RETURN! Ha! Pleased about that. It's been weird without them.
+  bluesky: https://bsky.app/profile/eve.gd/post/3n64bj7jpjq26
+  mastodon: https://hcommons.social/@mpe/117891253410470227
 - id: '20261231112724'
   date: '2026-12-31T11:27:24.735038+00:00'
   text: 'OK, I have totally had it up to here. MusicBrainz, a totally brilliant, awesome API of music metadata is blocking the majority of API requests, because they are being hammered (presumably by AI bots). https://blog.metabrainz.org/2026/12/29/overloaded-apis-503-responses-and-the-global-rate-limit/
